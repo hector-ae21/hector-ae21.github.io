@@ -10,7 +10,7 @@ export const en: Dictionary = {
       home: {
         title: "Hector Arrechea, software engineer and security",
         description:
-          "Hector Arrechea, computer engineer with a master's in cybersecurity, in Santander, Spain. Open-source tools for APIs, event-driven systems and Moodle.",
+          "Hector Arrechea, computer engineer with a master's in cybersecurity, in Santander, Spain. Backend services, integrations, web applications, Moodle plugins and open source.",
       },
       projects: {
         title: "Projects · Hector Arrechea",
@@ -45,9 +45,9 @@ export const en: Dictionary = {
   },
   hero: {
     kicker: "Software engineer · Security",
-    title: ["I build open-source tools,", "and I care how they fail", "and who can touch them."],
-    accent: "how they fail",
-    lead: "I'm Hector Arrechea, a computer engineer with a master's in cybersecurity, based in Santander, Spain. I work mostly with TypeScript, event-driven systems and Moodle.",
+    title: ["I build software that is", "secure and reliable,", "from the first idea", "to production."],
+    accent: "secure and reliable",
+    lead: "I'm Hector Arrechea, a computer engineer with a master's in cybersecurity, based in Santander, Spain. I build backend services, integrations between systems, web applications and Moodle plugins, and take them to production with Docker and CI/CD.",
     projects: "See projects",
   },
   home: {
