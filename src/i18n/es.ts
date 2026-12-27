@@ -10,7 +10,7 @@ export const es: Dictionary = {
       home: {
         title: "Hector Arrechea, ingeniero de software y seguridad",
         description:
-          "Hector Arrechea, ingeniero informático con máster en Ciberseguridad, en Santander, España. Herramientas de código abierto para APIs, sistemas dirigidos por eventos y Moodle.",
+          "Hector Arrechea, ingeniero informático con máster en Ciberseguridad, en Santander, España. Servicios backend, integraciones, aplicaciones web, plugins de Moodle y código abierto.",
       },
       projects: {
         title: "Proyectos · Hector Arrechea",
@@ -45,9 +45,9 @@ export const es: Dictionary = {
   },
   hero: {
     kicker: "Ingeniero de software · Seguridad",
-    title: ["Hago herramientas de código abierto", "y me importa cómo fallan", "y quién puede tocarlas."],
-    accent: "cómo fallan",
-    lead: "Soy Hector Arrechea, ingeniero informático con un máster en Ciberseguridad, en Santander, España. Trabajo sobre todo con TypeScript, sistemas dirigidos por eventos y Moodle.",
+    title: ["Construyo software", "seguro y fiable,", "de la primera idea", "a producción."],
+    accent: "seguro y fiable",
+    lead: "Soy Hector Arrechea, ingeniero informático con un máster en Ciberseguridad, en Santander, España. Desarrollo servicios backend, integraciones entre sistemas, aplicaciones web y plugins de Moodle, y los llevo a producción con Docker y CI/CD.",
     projects: "Ver proyectos",
   },
   home: {

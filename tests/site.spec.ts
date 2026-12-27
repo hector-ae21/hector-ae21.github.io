@@ -132,6 +132,19 @@ test.describe("with a Spanish browser", () => {
 
     await expect(page).toHaveURL(/\/security\/$/);
   });
+
+  test("a browser without storage stays, as a choice could not be kept", async ({ page }) => {
+    await page.addInitScript(() =>
+      Object.defineProperty(window, "localStorage", {
+        get() {
+          throw new DOMException("Storage is disabled", "SecurityError");
+        },
+      }),
+    );
+    await page.goto("/security/");
+
+    await expect(page).toHaveURL(/\/security\/$/);
+  });
 });
 
 test.describe("with an English browser", () => {

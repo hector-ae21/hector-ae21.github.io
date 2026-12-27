@@ -20,7 +20,7 @@ const { lang, title, description, spanish } = Astro.props;
 /** Runs before paint: the stored language, or else the browser's, decides which page is shown. */
 const redirect =
   spanish &&
-  `(()=>{let c=null;try{c=localStorage.getItem("site-lang")}catch{}` +
+  `(()=>{let c=null;try{c=localStorage.getItem("site-lang")}catch{return}` +
     `c??=(navigator.languages||[]).map(l=>l.slice(0,2).toLowerCase()).find(l=>l==="en"||l==="es");` +
     `if(c==="es")location.replace(${JSON.stringify(spanish)}+location.search+location.hash)})()`;
 ---
