@@ -1,0 +1,18 @@
+export type IconName =
+  | "arrowRight"
+  | "badge"
+  | "book"
+  | "check"
+  | "close"
+  | "code"
+  | "copy"
+  | "flask"
+  | "github"
+  | "graduation"
+  | "linkedin"
+  | "menu"
+  | "moon"
+  | "npm"
+  | "package"
+  | "shield"
+  | "sun";

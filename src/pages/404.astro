@@ -1,0 +1,38 @@
+---
+import { routes } from "../data/routes";
+import { dictionaries } from "../i18n";
+import Base from "../layouts/Base.astro";
+
+const { en, es } = dictionaries;
+---
+
+<Base
+  lang="en"
+  title={`${en.notFound.title} · ${en.identity.name}`}
+  description={en.notFound.text}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <main class="wrap">
+    <h1>{en.notFound.title}</h1>
+    <p>{en.notFound.text} <a href={routes.home.en}>{en.notFound.home}</a></p>
+    <p lang="es">{es.notFound.text} <a href={routes.home.es}>{es.notFound.home}</a></p>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: grid;
+    align-content: center;
+    gap: 1rem;
+    min-height: 100vh;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  p a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+</style>

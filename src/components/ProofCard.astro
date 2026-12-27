@@ -1,0 +1,65 @@
+---
+import { proofs } from "../data/security";
+import { dictionaries } from "../i18n";
+import type { Locale, ProofId } from "../types/content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Locale;
+  id: ProofId;
+}
+
+const { lang, id } = Astro.props;
+const { security } = dictionaries[lang];
+const proof = proofs.find((item) => item.id === id)!;
+---
+
+<li class="card" data-reveal>
+  <h3>
+    <span class="dot" aria-hidden="true"></span>
+    {security.proofs[id].title}
+  </h3>
+  <p class="small muted">{security.proofs[id].text}</p>
+  <p class="links">
+    {
+      proof.links.map((link) => (
+        <a class="text-link mono" href={link.url}>
+          {link.label}
+          <Icon name="arrowRight" size={12} />
+        </a>
+      ))
+    }
+  </p>
+</li>
+
+<style>
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem;
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+    margin-top: auto;
+    padding-top: 0.25rem;
+  }
+</style>

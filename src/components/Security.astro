@@ -1,0 +1,150 @@
+---
+import { proofs } from "../data/security";
+import { syllabus } from "../data/syllabus";
+import { dictionaries } from "../i18n";
+import type { Locale, ProofId, SyllabusEntryId } from "../types/content";
+import type { IconName } from "../types/icons";
+import Icon from "./Icon.astro";
+import ProofCard from "./ProofCard.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { security, entries } = dictionaries[lang];
+const icons: readonly [SyllabusEntryId, IconName][] = [
+  ["masters", "graduation"],
+  ["iso27001", "shield"],
+  ["ismsForum", "badge"],
+  ["cyberintelligence", "book"],
+];
+const order: readonly ProofId[] = proofs.map((proof) => proof.id);
+---
+
+<section class="wrap projects" aria-label={security.title}>
+  <div class="columns">
+    <div>
+      <h2 class="mono muted">{security.credentials}</h2>
+      <ul class="card featured list">
+        {
+          icons.map(([id, icon]) => {
+            const links = syllabus.find((entry) => entry.id === id)!.links;
+            return (
+              <li>
+                <span class="badge">
+                  <Icon name={icon} size={18} />
+                </span>
+                <div>
+                  <h3>{entries[id].title}</h3>
+                  <p class="small muted">{entries[id].detail}</p>
+                  {links && (
+                    <p class="links">
+                      {links.map((link) => (
+                        <a class="text-link mono" href={link.url}>
+                          <Icon name="github" size={14} />
+                          {link.label}
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+    <div>
+      <h2 class="mono muted">{security.practice}</h2>
+      <ul class="proofs">
+        {order.map((id) => <ProofCard lang={lang} id={id} />)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  section {
+    padding-top: 3rem;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 1rem;
+  }
+
+  .columns > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h2 {
+    margin-bottom: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+  }
+
+  .list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 0.25rem 1.25rem;
+  }
+
+  .list li {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.875rem;
+    padding-block: 1rem;
+  }
+
+  .list li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-inner);
+    background: var(--inset);
+    color: var(--accent);
+  }
+
+  .proofs {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  @media (max-width: 61.99rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 37.49rem) {
+    .proofs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

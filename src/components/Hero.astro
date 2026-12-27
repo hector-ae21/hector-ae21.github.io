@@ -1,0 +1,166 @@
+---
+import { contacts } from "../data/contacts";
+import { routes } from "../data/routes";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+import Icon from "./Icon.astro";
+import Network from "./Network.astro";
+import Terminal from "./Terminal.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { hero } = dictionaries[lang];
+const profiles = contacts.filter((contact) => contact.id === "github" || contact.id === "linkedin");
+---
+
+<div class="hero">
+  <Network variant="hero" />
+  <div class="wrap columns">
+    <div data-network-clear>
+      <p class="kicker mono"><span class="dot"></span>{hero.kicker}</p>
+      <h1>
+        {
+          hero.title.map((text, index) => {
+            const [before, after] = text.split(hero.accent);
+            return (
+              <span class="line">
+                <span style={`--i:${index}`}>
+                  {before}
+                  {after !== undefined && <em>{hero.accent}</em>}
+                  {after}
+                </span>
+              </span>
+            );
+          })
+        }
+      </h1>
+      <p class="lead">{hero.lead}</p>
+      <div class="actions">
+        <a class="button primary" href={routes.projects[lang]}>
+          {hero.projects}
+          <Icon name="arrowRight" />
+        </a>
+        {
+          profiles.map((profile) => (
+            <a class="button" href={profile.url} rel="me">
+              <Icon name={profile.id === "github" ? "github" : "linkedin"} />
+              {profile.name}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+    <Terminal lang={lang} />
+  </div>
+</div>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    margin-top: -64px;
+    padding-top: 64px;
+    background: linear-gradient(
+      color-mix(in srgb, var(--accent) 7%, var(--page)),
+      var(--page) 85%
+    );
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 3rem;
+    padding-block: 4rem;
+  }
+
+  .kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 3.4vw, 2.625rem);
+    line-height: 1.12;
+  }
+
+  .line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .line > span {
+    display: block;
+    text-wrap: balance;
+  }
+
+  em {
+    color: var(--accent);
+    font-style: normal;
+    white-space: nowrap;
+  }
+
+  .lead {
+    max-width: 33rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .line > span {
+      animation: rise 600ms var(--ease) calc(var(--i) * 90ms) backwards;
+    }
+
+    @keyframes rise {
+      from {
+        translate: 0 105%;
+      }
+    }
+  }
+
+  @media (max-width: 30rem) {
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .actions .primary {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 61.99rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+      padding-block: 3rem 2rem;
+    }
+
+    h1 {
+      max-width: 22ch;
+    }
+  }
+</style>

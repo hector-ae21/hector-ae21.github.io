@@ -1,0 +1,78 @@
+---
+import { dictionaries } from "../i18n";
+import type { AreaId, Locale } from "../types/content";
+import type { IconName } from "../types/icons";
+import Icon from "./Icon.astro";
+import { routes } from "../data/routes";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { areas } = dictionaries[lang];
+const items: readonly [AreaId, IconName, string][] = [
+  ["development", "code", routes.projects[lang]],
+  ["security", "shield", routes.security[lang]],
+  ["research", "flask", `${routes.about[lang]}#background`],
+];
+---
+
+<div class="wrap">
+  <ul>
+    {
+      items.map(([id, icon, href]) => (
+        <li class="card" data-reveal>
+          <Icon name={icon} size={20} />
+          <h2>
+            <a href={href}>{areas[id].title}</a>
+          </h2>
+          <p class="small muted">{areas[id].text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    align-items: center;
+    column-gap: 0.625rem;
+    row-gap: 0.5rem;
+    padding: 1.25rem;
+  }
+
+  li > :global(.icon) {
+    color: var(--accent);
+  }
+
+  h2 {
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  h2 a::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  p {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 47.49rem) {
+    ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

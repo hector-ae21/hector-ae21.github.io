@@ -1,0 +1,63 @@
+---
+import { contacts } from "../data/contacts";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { contact } = dictionaries[lang];
+const url = (id: "github" | "linkedin") => contacts.find((item) => item.id === id)!.url;
+---
+
+<section class="wrap section" id="contact" aria-labelledby="contact-title">
+  <div class="card featured box" data-reveal>
+    <div>
+      <p class="mono muted">{contact.title}</p>
+      <h2 id="contact-title">{contact.headline}</h2>
+      <p class="muted">{contact.text}</p>
+    </div>
+    <div class="actions">
+      <a class="button primary" href={url("linkedin")} rel="me">
+        <Icon name="linkedin" />
+        LinkedIn
+      </a>
+      <a class="button" href={url("github")} rel="me">
+        <Icon name="github" />
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    padding: 2.5rem;
+  }
+
+  .box > div:first-child {
+    display: grid;
+    flex: 1 1 24rem;
+    gap: 0.5rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+
+  @media (max-width: 47.49rem) {
+    .box {
+      padding: 1.5rem;
+    }
+  }
+</style>

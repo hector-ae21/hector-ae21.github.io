@@ -1,0 +1,173 @@
+---
+import { dictionaries } from "../../i18n";
+import type { Locale } from "../../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { retry } = dictionaries[lang].visuals;
+---
+
+<figure aria-label={retry.label}>
+  <dl class="before">
+    <div>
+      <dt class="muted">{retry.publish.when}</dt>
+      <dd>
+        <span class="mono">{retry.publish.name}</span>
+        <span class="muted">{retry.publish.detail}</span>
+      </dd>
+    </div>
+  </dl>
+  <ol class="main">
+    <li class="mono queue">{retry.queue}</li>
+    <li class="mono consumer">{retry.consumer}</li>
+    <li class="mono done">{retry.delivered}</li>
+  </ol>
+  <dl>
+    {
+      retry.paths.map((path) => (
+        <div>
+          <dt class="muted">{path.when}</dt>
+          <dd>
+            <span class="mono">{path.name}</span>
+            <span class="muted">{path.detail}</span>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</figure>
+
+<style>
+  figure {
+    display: grid;
+    gap: 1.125rem;
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .main li {
+    position: relative;
+    padding: 0.875rem 0.5rem;
+    border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+    border-radius: var(--radius-inner);
+    background: var(--inset);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .main li + li::before {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    width: 1.25rem;
+    height: 1px;
+    background: color-mix(in srgb, var(--muted) 30%, transparent);
+    content: "";
+  }
+
+  .main .done {
+    border-color: var(--accent);
+  }
+
+  dl {
+    display: grid;
+    gap: 1.125rem;
+    margin: 0;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  dt {
+    font-size: 0.75rem;
+    text-align: right;
+  }
+
+  dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 0.75rem;
+    margin: 0;
+    padding: 0.875rem 0.75rem;
+    border: 1px dashed color-mix(in srgb, var(--muted) 30%, transparent);
+    border-radius: var(--radius-inner);
+    font-size: 0.75rem;
+  }
+
+  dd .mono {
+    font-size: 0.75rem;
+  }
+
+  :global(.play) .queue {
+    animation:
+      flash 500ms var(--ease) 500ms,
+      flash 500ms var(--ease) 1800ms,
+      flash 500ms var(--ease) 3200ms;
+  }
+
+  :global(.play) .consumer {
+    animation:
+      flash 500ms var(--ease) 800ms,
+      flash 500ms var(--ease) 2100ms,
+      flash 500ms var(--ease) 3500ms;
+  }
+
+  :global(.play) .done {
+    animation:
+      flash 500ms var(--ease) 1100ms,
+      flash 600ms var(--ease) 3800ms;
+  }
+
+  :global(.play) .before dd {
+    animation: flash 500ms var(--ease) 150ms;
+  }
+
+  :global(.play) dl:not(.before) div:first-child dd {
+    animation: flash 700ms var(--ease) 2500ms;
+  }
+
+  @keyframes flash {
+    35%,
+    65% {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 16%, var(--inset));
+    }
+  }
+
+  @container (max-width: 24rem) {
+    figure,
+    dl {
+      gap: 0.75rem;
+    }
+
+    .main li,
+    dd {
+      padding-block: 0.5rem;
+    }
+
+    .main {
+      gap: 0.75rem;
+    }
+
+    .main li + li::before {
+      width: 0.75rem;
+    }
+
+    dl div {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+  }
+</style>

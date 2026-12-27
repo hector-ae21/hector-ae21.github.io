@@ -1,0 +1,126 @@
+---
+import { versions } from "../build/registry";
+import PageHeader from "../components/PageHeader.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { catalog } from "../data/catalog";
+import { projectGroups } from "../data/projects";
+import { dictionaries } from "../i18n";
+import type { FilterId, Locale } from "../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = dictionaries[lang].projects;
+const filters: readonly FilterId[] = [...projectGroups, "skills"];
+const cards = catalog(lang, versions);
+
+/** Cards that fill their row when a filter would otherwise leave half of it empty. */
+const wide = new Set(
+  filters.flatMap((filter) => {
+    const group = cards.filter((card) => card.group === filter);
+    if (group.length % 2 === 0) return [];
+    return [(group.find((card) => card.visual) ?? group.at(-1)!).id];
+  }),
+);
+
+const narrowed = filters.map((filter) => `.projects:has(#${filter}:target)`).join(",");
+const rules = [
+  ...filters.map(
+    (filter) =>
+      `.projects:has(#${filter}:target) [data-group]:not([data-group="${filter}"]){display:none}` +
+      `.projects:has(#${filter}:target) .filters a[href="#${filter}"]{background:var(--action);border-color:var(--action);color:#fff}`,
+  ),
+  `.projects:not(:is(${narrowed})) .filters a[href="#all"]{background:var(--action);border-color:var(--action);color:#fff}`,
+  `:is(${narrowed}) .bento article{grid-column:span 6}`,
+  `:is(${narrowed}) .bento article[data-wide]{grid-column:1/-1}`,
+  `@media (max-width:47.49rem){:is(${narrowed}) .bento article{grid-column:1/-1}}`,
+].join("");
+---
+
+<PageHeader title={copy.title} intro={copy.intro} />
+<section class="wrap projects" aria-label={copy.title}>
+  <style is:inline set:html={rules}></style>
+  {["all", ...filters].map((filter) => <span class="anchor" id={filter} />)}
+  <nav class="filters" aria-label={copy.filter}>
+    <a href="#all">{copy.all}</a>
+    {filters.map((filter) => <a href={`#${filter}`}>{copy.filters[filter]}</a>)}
+  </nav>
+  <h2 class="visually-hidden">{copy.filter}</h2>
+  <div class="bento">
+    {cards.map((card) => <ProjectCard lang={lang} card={card} wide={wide.has(card.id)} />)}
+  </div>
+</section>
+
+<style>
+  .projects {
+    position: relative;
+    padding-top: 2rem;
+  }
+
+  .anchor {
+    position: absolute;
+    top: -12rem;
+    scroll-margin-top: 0;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .filters a {
+    padding: 0.25rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.8125rem;
+    transition:
+      color 200ms,
+      background-color 200ms,
+      border-color 200ms;
+  }
+
+  .filters a:hover {
+    border-color: var(--accent);
+  }
+
+  .bento {
+    display: grid;
+    grid-auto-flow: dense;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .bento :global(.large) {
+    grid-column: span 6;
+  }
+
+  .bento :global(.compact) {
+    grid-column: span 4;
+  }
+
+  .bento :global(.bundle) {
+    grid-column: span 8;
+  }
+
+  @media (max-width: 63.99rem) {
+    .bento :global(.compact) {
+      grid-column: span 6;
+    }
+
+    .bento :global(.bundle) {
+      grid-column: span 12;
+    }
+  }
+
+  @media (max-width: 47.49rem) {
+    .bento :global(article.card) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

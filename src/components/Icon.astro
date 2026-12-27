@@ -1,0 +1,45 @@
+---
+import arrowRight from "lucide-static/icons/arrow-right.svg?raw";
+import badge from "lucide-static/icons/badge-check.svg?raw";
+import book from "lucide-static/icons/book-open.svg?raw";
+import check from "lucide-static/icons/check.svg?raw";
+import code from "lucide-static/icons/code-xml.svg?raw";
+import copy from "lucide-static/icons/copy.svg?raw";
+import flask from "lucide-static/icons/flask-conical.svg?raw";
+import graduation from "lucide-static/icons/graduation-cap.svg?raw";
+import menu from "lucide-static/icons/menu.svg?raw";
+import moon from "lucide-static/icons/moon.svg?raw";
+import pack from "lucide-static/icons/package.svg?raw";
+import shield from "lucide-static/icons/shield-check.svg?raw";
+import sun from "lucide-static/icons/sun.svg?raw";
+import close from "lucide-static/icons/x.svg?raw";
+import { glyphs } from "../data/glyphs";
+import type { IconName } from "../types/icons";
+
+interface Props {
+  name: IconName;
+  size?: number;
+}
+
+const { name, size = 16 } = Astro.props;
+const drawings: Record<IconName, string> = {
+  ...glyphs,
+  arrowRight,
+  badge,
+  book,
+  check,
+  close,
+  code,
+  copy,
+  flask,
+  graduation,
+  menu,
+  moon,
+  package: pack,
+  shield,
+  sun,
+};
+const svg = drawings[name].replace('stroke-width="2"', 'stroke-width="1.5"');
+---
+
+<span class={`icon icon-${name}`} style={`--size:${size}px`} aria-hidden="true" set:html={svg} />

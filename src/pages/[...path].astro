@@ -1,0 +1,24 @@
+---
+import Page from "../components/Page.astro";
+import { locales, pages, routes } from "../data/routes";
+import type { Locale } from "../types/content";
+import type { PageId } from "../types/routes";
+
+export function getStaticPaths() {
+  return pages.flatMap((page) =>
+    locales.map((lang) => ({
+      params: { path: routes[page][lang].replace(/^\/|\/$/g, "") || undefined },
+      props: { lang, page },
+    })),
+  );
+}
+
+interface Props {
+  lang: Locale;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+---
+
+<Page lang={lang} page={page} />
