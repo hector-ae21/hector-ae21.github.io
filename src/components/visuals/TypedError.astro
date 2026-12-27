@@ -1,0 +1,109 @@
+---
+import { dictionaries } from "../../i18n";
+import type { Locale } from "../../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { errors } = dictionaries[lang].visuals;
+---
+
+<figure aria-label={errors.label}>
+  <div class="box">
+    <span class="muted small">{errors.server}</span>
+    <code lang="en">throw errors.<b>USER_NOT_FOUND</b>({"{ id }"});</code>
+  </div>
+  <p class="wire mono muted">{errors.wire}</p>
+  <div class="box client">
+    <span class="muted small">{errors.client}</span>
+    <code lang="en">errors.<b>USER_NOT_FOUND</b>.is(error)</code>
+    <code class="muted">// {errors.typed}</code>
+  </div>
+</figure>
+
+<style>
+  .box {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+    border-radius: var(--radius-inner);
+    background: var(--inset);
+  }
+
+  .box span {
+    font-size: 0.75rem;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  b {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .wire {
+    position: relative;
+    padding-block: 0.625rem;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .wire::before,
+  .wire::after {
+    position: absolute;
+    top: 50%;
+    width: 2rem;
+    height: 1px;
+    background: color-mix(in srgb, var(--muted) 30%, transparent);
+    content: "";
+  }
+
+  .wire::before {
+    left: 0;
+  }
+
+  .wire::after {
+    right: 0;
+  }
+
+  :global(.play) .box {
+    animation: flash 800ms var(--ease) 200ms;
+  }
+
+  :global(.play) .client {
+    animation-delay: 1200ms;
+  }
+
+  :global(.play) .wire {
+    animation: send 700ms var(--ease) 700ms;
+  }
+
+  @keyframes send {
+    50% {
+      color: var(--accent);
+      translate: 0 3px;
+    }
+  }
+
+  @keyframes flash {
+    35%,
+    65% {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 16%, var(--inset));
+    }
+  }
+
+  @container (max-width: 22rem) {
+    .wire::before,
+    .wire::after {
+      display: none;
+    }
+  }
+</style>

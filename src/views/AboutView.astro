@@ -1,0 +1,18 @@
+---
+import About from "../components/About.astro";
+import Background from "../components/Background.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { about, aboutIntro } = dictionaries[lang];
+---
+
+<PageHeader title={about.title} intro={aboutIntro} />
+<About lang={lang} />
+<Background lang={lang} />

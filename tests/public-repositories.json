@@ -1,0 +1,23 @@
+{
+  "accounts": [
+    "hector-ae21",
+    "resilientmq"
+  ],
+  "repositories": [
+    "didactika/moodle-client",
+    "didactika/prisma-autoread",
+    "didactika/prisma-entity",
+    "hector-ae21/26-27-CIBINT",
+    "hector-ae21/CIBINT",
+    "hector-ae21/hector-ae21.github.io",
+    "hector-ae21/http-response-client",
+    "hector-ae21/kitsuform",
+    "hector-ae21/octoform",
+    "hector-ae21/octoform-action",
+    "resilientmq/core",
+    "resilientmq/mongoose-connector",
+    "resilientmq/prisma-connector",
+    "hector-ae21/ai_rup-flow",
+    "hector-ae21/ai_sharedgraph"
+  ]
+}

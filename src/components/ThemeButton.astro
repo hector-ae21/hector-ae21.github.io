@@ -1,0 +1,23 @@
+---
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+---
+
+<button
+  type="button"
+  class="icon-button theme-button"
+  aria-label={dictionaries[lang].header.darkTheme}
+  aria-pressed="true"
+  data-theme-toggle
+  hidden
+>
+  <Icon name="sun" size={17} />
+  <Icon name="moon" size={17} />
+</button>

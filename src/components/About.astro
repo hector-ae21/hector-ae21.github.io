@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { about } = dictionaries[lang];
+---
+
+<section class="wrap section" id="about" aria-label={about.title}>
+  <div class="columns">
+    <div class="frame">
+      <Image src={portrait} alt={about.portraitAlt} width={200} height={200} densities={[1, 2]} />
+    </div>
+    <div class="text">
+      {about.paragraphs.map((paragraph) => <p class="muted">{paragraph}</p>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 1.5rem;
+  }
+
+  #about {
+    padding-top: 3rem;
+  }
+
+  .frame {
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius);
+  }
+
+  .frame :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: scale(1.2);
+    transform-origin: 25% 20%;
+  }
+
+  .text {
+    max-width: 40rem;
+  }
+
+  p + p {
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 47.49rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import mono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
+import sans from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+import { paletteCss } from "../data/palette";
+import type { Locale } from "../types/content";
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  /** Address of the Spanish page, given only to English pages that have one. */
+  spanish?: string | undefined;
+}
+
+const { lang, title, description, spanish } = Astro.props;
+
+/** Runs before paint: the stored language, or else the browser's, decides which page is shown. */
+const redirect =
+  spanish &&
+  `(()=>{let c=null;try{c=localStorage.getItem("site-lang")}catch{}` +
+    `c??=(navigator.languages||[]).map(l=>l.slice(0,2).toLowerCase()).find(l=>l==="en"||l==="es");` +
+    `if(c==="es")location.replace(${JSON.stringify(spanish)}+location.search+location.hash)})()`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    {redirect && <script is:inline set:html={redirect} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={mono} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={paletteCss()}></style>
+    <script is:inline>
+      (() => {
+        let theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch {
+          theme = null;
+        }
+        document.documentElement.classList.add("js");
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

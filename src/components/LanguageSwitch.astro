@@ -1,0 +1,56 @@
+---
+import { locales, routes } from "../data/routes";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+import type { PageId } from "../types/routes";
+
+interface Props {
+  lang: Locale;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+---
+
+<span class="languages" role="group" aria-label={dictionaries[lang].header.language}>
+  {
+    locales.map((locale) => (
+      <a
+        href={routes[page][locale]}
+        lang={locale}
+        hreflang={locale}
+        data-language={locale}
+        aria-current={locale === lang ? "true" : undefined}
+      >
+        {locale.toUpperCase()}
+      </a>
+    ))
+  }
+</span>
+
+<style>
+  .languages {
+    display: inline-flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+  }
+
+  a {
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    color: var(--muted);
+  }
+
+  a:hover {
+    color: var(--accent);
+  }
+
+  a[aria-current] {
+    background: color-mix(in srgb, var(--accent) 14%, var(--inset));
+    color: var(--text);
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+import { assertPublishable } from "../build/publication";
+import { contacts } from "../data/contacts";
+import { locales, ogImage, routes } from "../data/routes";
+import { portrait, syllabus } from "../data/syllabus";
+import { dictionaries } from "../i18n";
+import Base from "../layouts/Base.astro";
+import type { Locale } from "../types/content";
+import type { PageId } from "../types/routes";
+import AboutView from "../views/AboutView.astro";
+import HomeView from "../views/HomeView.astro";
+import ProjectsView from "../views/ProjectsView.astro";
+import SecurityView from "../views/SecurityView.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+import Nav from "./Nav.astro";
+
+interface Props {
+  lang: Locale;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const text = dictionaries[lang];
+const meta = text.meta.pages[page];
+const views = {
+  home: HomeView,
+  projects: ProjectsView,
+  security: SecurityView,
+  about: AboutView,
+};
+const View = views[page];
+
+assertPublishable(import.meta.env.MODE, {
+  ...Object.fromEntries(syllabus.map((entry) => [entry.id, entry])),
+  portrait,
+});
+
+const absolute = (path: string): string => new URL(path, Astro.site).href;
+const confirmed = new Set(syllabus.filter((entry) => entry.confirmed).map((entry) => entry.id));
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: text.identity.name,
+  url: absolute("/"),
+  jobTitle: "Software engineer",
+  address: { "@type": "PostalAddress", addressLocality: "Santander", addressCountry: "ES" },
+  sameAs: contacts.filter((contact) => contact.id !== "kofi").map((contact) => contact.url),
+  alumniOf: [
+    ...(confirmed.has("degree") ? ["Universidad Europea del Atlántico"] : []),
+    ...(confirmed.has("masters") ? ["UNIR"] : []),
+  ].map((name) => ({ "@type": "CollegeOrUniversity", name })),
+  affiliation: { "@type": "Organization", name: "Didactika", url: "https://www.didactika.org" },
+};
+---
+
+<Base
+  lang={lang}
+  title={meta.title}
+  description={meta.description}
+  spanish={lang === "en" ? routes[page].es : undefined}
+>
+  <Fragment slot="head">
+    <link rel="canonical" href={absolute(routes[page][lang])} />
+    {
+      locales.map((locale) => (
+        <link rel="alternate" hreflang={locale} href={absolute(routes[page][locale])} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={absolute(routes[page].en)} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={absolute(routes[page][lang])} />
+    <meta property="og:locale" content={lang === "en" ? "en_US" : "es_ES"} />
+    <meta property="og:image" content={absolute(ogImage(page, lang))} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={text.meta.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+  </Fragment>
+
+  <a class="skip" href="#main">{text.header.skipToContent}</a>
+  <Nav lang={lang} page={page} />
+  <main id="main" tabindex="-1">
+    <View lang={lang} />
+  </main>
+  <Contact lang={lang} />
+  <Footer lang={lang} page={page} />
+  <p class="visually-hidden" role="status" data-copy-status></p>
+</Base>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>
+
+<script>
+  import "../scripts/theme";
+  import "../scripts/language";
+  import "../scripts/copy";
+  import "../scripts/nav";
+  import "../scripts/effects";
+  import "../scripts/terminal";
+  import "../scripts/network";
+</script>

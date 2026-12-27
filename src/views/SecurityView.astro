@@ -1,0 +1,16 @@
+---
+import PageHeader from "../components/PageHeader.astro";
+import Security from "../components/Security.astro";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { security } = dictionaries[lang];
+---
+
+<PageHeader title={security.title} intro={security.intro} />
+<Security lang={lang} />

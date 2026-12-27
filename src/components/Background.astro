@@ -1,0 +1,145 @@
+---
+import { Image } from "astro:assets";
+import didactika from "../assets/logos/didactika.png";
+import resilientmq from "../assets/logos/resilientmq.png";
+import { organizations } from "../data/organizations";
+import { syllabus } from "../data/syllabus";
+import { dictionaries } from "../i18n";
+import type { Locale, OrganizationId, SyllabusEntryId } from "../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const text = dictionaries[lang];
+const { background, entries } = text;
+const logos: Record<OrganizationId, ImageMetadata> = { didactika, resilientmq };
+const groups: readonly [string, readonly SyllabusEntryId[]][] = [
+  [background.research, ["phd", "citican", "article"]],
+  [background.studies, ["masters", "degree"]],
+];
+---
+
+<section class="wrap section" id="background" aria-labelledby="background-title">
+  <div class="section-head">
+    <h2 id="background-title">{background.title}</h2>
+  </div>
+  {
+    groups.map(([title, ids]) => (
+      <div class="row" data-reveal>
+        <h3 class="mono muted">{title}</h3>
+        <ol>
+          {ids.map((id) => {
+            const links = syllabus.find((entry) => entry.id === id)!.links;
+            return (
+              <li>
+                <h4 lang={id === "article" && lang === "es" ? "en" : undefined}>
+                  {entries[id].title}
+                </h4>
+                <p class="small muted">{entries[id].detail}</p>
+                {links?.map((link) => (
+                  <a class="text-link mono" href={link.url}>
+                    {link.label}
+                  </a>
+                ))}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    ))
+  }
+  <div class="row">
+    <h3 class="mono muted">{background.organizations}</h3>
+    <ul class="organizations">
+      {
+        organizations.map((organization) => (
+          <li class="card" data-reveal>
+            <Image
+              src={logos[organization.id]}
+              alt=""
+              width={40}
+              height={40}
+              densities={[1, 2]}
+            />
+            <div>
+              <h4>
+                <a href={organization.url}>{organization.name}</a>
+              </h4>
+              <p class="small muted">{text.organizations[organization.id]}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  h4 {
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  ol {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  ol p {
+    margin-top: 0.125rem;
+  }
+
+  .organizations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .organizations li {
+    display: flex;
+    gap: 0.875rem;
+    padding: 1.25rem;
+  }
+
+  .organizations :global(img) {
+    flex: none;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .organizations a::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  .organizations a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 47.49rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .organizations {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,89 @@
+---
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Locale;
+  command: string;
+  project: string;
+}
+
+const { lang, command, project } = Astro.props;
+const text = dictionaries[lang].projects;
+---
+
+<div class="command">
+  <code title={command}>{command}</code>
+  <button
+    type="button"
+    data-copy={command}
+    data-copied={text.copied}
+    data-failed={text.copyFailed}
+    aria-label={`${text.copyInstallOf} ${project}`}
+  >
+    <Icon name="copy" size={14} />
+    <Icon name="check" size={14} />
+    <Icon name="close" size={14} />
+  </button>
+</div>
+
+<style is:global>
+  .command {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0.25rem 0.25rem 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-inner);
+    background: var(--inset);
+  }
+
+  .command code {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  .command button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--muted);
+  }
+
+  .command button:hover {
+    background: var(--surface);
+    color: var(--accent);
+  }
+
+  .command button .icon-check,
+  .command button .icon-close,
+  .command button[data-state] .icon-copy {
+    display: none;
+  }
+
+  .command button[data-state="done"] .icon-check {
+    display: inline-flex;
+    color: var(--accent);
+  }
+
+  .command button[data-state="failed"] .icon-close {
+    display: inline-flex;
+  }
+
+  html:not(.js) .command button {
+    display: none;
+  }
+</style>

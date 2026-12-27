@@ -1,0 +1,236 @@
+---
+import { projects } from "../data/projects";
+import { terminalTabs } from "../data/terminal";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { terminal } = dictionaries[lang];
+const octoform = projects.find((project) => project.id === "octoform")!;
+---
+
+<figure aria-label={terminal.label}>
+  <div class="window" data-terminal>
+    <fieldset class="tabs">
+      <legend class="visually-hidden">{terminal.tabs}</legend>
+      <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+      {
+        terminalTabs.map((tab) => (
+          <label class="mono">
+            <input
+              type="radio"
+              name="terminal"
+              class="visually-hidden"
+              id={`tab-${tab.id}`}
+              checked={tab.id === "apply"}
+            />
+            {tab.title}
+          </label>
+        ))
+      }
+    </fieldset>
+    <div class="panels">
+      {
+        terminalTabs.map((tab) => (
+          <div
+            class={`panel panel-${tab.id}`}
+            role="region"
+            aria-label={`${terminal.output} ${tab.title}`}
+            tabindex="0"
+            lang="en"
+          >
+            {tab.lines.map((line) => (
+              <code>
+                {line.map((segment) =>
+                  typeof segment === "string" ? segment : <span class={segment[0]}>{segment[1]}</span>,
+                )}
+              </code>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption class="small muted">
+    {terminal.caption} <a class="link" href={octoform.code}>{terminal.captionLink}</a>.
+  </figcaption>
+</figure>
+
+<style>
+  figure {
+    min-width: 0;
+  }
+
+  .window {
+    overflow: hidden;
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 30px 70px -34px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lights {
+    display: flex;
+    gap: 6px;
+    margin-right: 0.75rem;
+  }
+
+  .lights i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--muted) 30%, transparent);
+  }
+
+  .lights i:first-child {
+    background: var(--accent);
+  }
+
+  label {
+    padding: 0.25rem 0.625rem;
+    border-radius: 6px;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color 200ms,
+      background-color 200ms;
+  }
+
+  label:hover {
+    color: var(--accent);
+  }
+
+  label:has(:checked) {
+    background: var(--inset);
+    box-shadow:
+      inset 0 0 0 1px var(--border),
+      inset 0 -2px 0 var(--accent);
+    color: var(--text);
+  }
+
+  label:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+  }
+
+  .panels {
+    display: grid;
+    background: var(--inset);
+  }
+
+  .panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+    overflow: auto;
+    padding: 1rem 1.125rem;
+    visibility: hidden;
+  }
+
+  .panel:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .window:has(#tab-config:checked) .panel-config,
+  .window:has(#tab-plan:checked) .panel-plan,
+  .window:has(#tab-apply:checked) .panel-apply {
+    visibility: visible;
+  }
+
+  code {
+    display: block;
+    min-height: 1.7em;
+    padding-left: 8ch;
+    font-family: var(--mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    text-indent: -8ch;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  code:global(.queued) {
+    visibility: hidden;
+  }
+
+  code:global(.typing) {
+    animation: type var(--typing) steps(var(--steps)) both;
+  }
+
+  @keyframes type {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  .key {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .panel-config .key {
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  .value,
+  .panel-config .value {
+    font-weight: 400;
+  }
+
+  .prompt {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .value,
+  .add,
+  .change,
+  .ok {
+    color: var(--text);
+  }
+
+  .add,
+  .ok {
+    font-weight: 600;
+  }
+
+  .warn {
+    color: var(--warn);
+  }
+
+  .comment {
+    color: var(--muted);
+  }
+
+  figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+
+  @media (max-width: 22rem) {
+    .lights {
+      display: none;
+    }
+  }
+
+  @media (max-width: 30rem) {
+    code {
+      padding-left: 4ch;
+      text-indent: -4ch;
+    }
+  }
+</style>
