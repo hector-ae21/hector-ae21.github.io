@@ -1,18 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { addresses } from "../src/data/packages";
 
-const paths = [
-  "/",
-  "/projects/",
-  "/security/",
-  "/about/",
-  "/es/",
-  "/es/proyectos/",
-  "/es/seguridad/",
-  "/es/sobre-mi/",
-];
+const paths = addresses().flatMap((address) => Object.values(address));
 const themes = ["light", "dark"] as const;
-const widths = [320, 390, 768, 1280, 1920];
+const widths = [320, 360, 390, 768, 1024, 1280, 1440, 1920];
 
 async function violations(page: Page) {
   const results = await new AxeBuilder({ page })
@@ -287,4 +279,70 @@ test("blocks below the fold appear when reached", async ({ page }) => {
   await contact.scrollIntoViewIfNeeded();
 
   await expect(contact).not.toHaveClass(/pending/);
+});
+
+test("a project card leads to the page of its package", async ({ page }) => {
+  await page.goto("/projects/");
+
+  await page.getByRole("link", { name: "Details Kitsuform" }).click();
+
+  await expect(page).toHaveURL(/\/packages\/kitsuform\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kitsuform");
+  await expect(
+    page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Packages" }),
+  ).toHaveAttribute("aria-current", "true");
+});
+
+test("a package page switches language and follows the browser", async ({ page }) => {
+  await page.goto("/packages/octoform/");
+  await page.locator("header [data-language='es']").first().click();
+  await expect(page).toHaveURL(/\/es\/paquetes\/octoform\/$/);
+
+  await page.goto("/packages/sharedgraph/#install-title");
+  await expect(page).toHaveURL(/\/es\/paquetes\/sharedgraph\/#install-title$/);
+});
+
+test("the list of packages folds on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/packages/octoform/");
+  const list = page.locator("aside details");
+
+  await expect(list.getByRole("link", { name: "Kitsuform" })).toBeHidden();
+  await list.locator("summary").click();
+  expect(await violations(page)).toEqual([]);
+  await list.getByRole("link", { name: "Kitsuform" }).click();
+
+  await expect(page).toHaveURL(/\/packages\/kitsuform\/$/);
+});
+
+test("what is published where becomes a list on a phone", async ({ page }) => {
+  await page.goto("/packages/");
+  await expect(page.getByRole("link", { name: "Kitsuform on npm" })).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  await expect(page.getByRole("link", { name: "Kitsuform on npm" })).toBeHidden();
+  await expect(page.locator("#where").getByRole("link", { name: "npm Kitsuform" })).toBeVisible();
+});
+
+test("a package page does not shift while it loads", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/packages/octoform/");
+  await page.waitForTimeout(1500);
+
+  const shift = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        new PerformanceObserver((list) => {
+          resolve(
+            list
+              .getEntries()
+              .reduce((sum, entry) => sum + (entry as unknown as { value: number }).value, 0),
+          );
+        }).observe({ type: "layout-shift", buffered: true });
+        setTimeout(() => resolve(0), 300);
+      }),
+  );
+
+  expect(shift).toBeLessThan(0.01);
 });

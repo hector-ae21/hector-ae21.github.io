@@ -10,6 +10,7 @@ import type {
   SkillId,
   SyllabusEntryId,
 } from "./content";
+import type { DocLabel, PackageGroupId, PluginId } from "./package";
 import type { PageId } from "./routes";
 
 /** Every visible string of one language. A missing key is a type error. */
@@ -70,6 +71,41 @@ export interface Dictionary {
     copyInstallOf: string;
     copied: string;
     copyFailed: string;
+  };
+  packages: {
+    title: string;
+    intro: string;
+    all: string;
+    groups: Record<PackageGroupId, string>;
+    details: string;
+    whereTitle: string;
+    whereIntro: string;
+    packageColumn: string;
+    notPublished: string;
+    on: string;
+    facts: { version: string; license: string; role: string; requires: string };
+    proprietary: string;
+    install: string;
+    agensiNote: string;
+    documentation: string;
+    docLabels: Record<DocLabel, string>;
+    related: string;
+    previous: string;
+    next: string;
+    pager: string;
+    pageDescription: string;
+    pluginsTitle: string;
+    pluginsIntro: string;
+    pluginColumn: string;
+    docsColumn: string;
+    releasesColumn: string;
+    releases: string;
+    pluginNames: Record<PluginId, string>;
+    pluginSentences: Record<PluginId, string>;
+    sitesTitle: string;
+    sitesIntro: string;
+    portalName: string;
+    portalSentence: string;
   };
   visuals: {
     plan: {

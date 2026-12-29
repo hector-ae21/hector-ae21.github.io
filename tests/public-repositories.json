@@ -5,6 +5,18 @@
   ],
   "repositories": [
     "didactika/moodle-client",
+    "didactika/moodle-local_autograder",
+    "didactika/moodle-local_delegateaccount",
+    "didactika/moodle-local_extendednav",
+    "didactika/moodle-local_modoverrides",
+    "didactika/moodle-local_multidash",
+    "didactika/moodle-local_servicemanager",
+    "didactika/moodle-mod_smarturl",
+    "didactika/moodle-report_autograder",
+    "didactika/moodle-smarturlmeta_identifier",
+    "didactika/moodle-smarturlplayer_bunny",
+    "didactika/moodle-smarturlplayer_youtube",
+    "didactika/moodle-smarturlsource_courseurls",
     "didactika/prisma-autoread",
     "didactika/prisma-entity",
     "hector-ae21/26-27-CIBINT",
@@ -18,6 +30,7 @@
     "resilientmq/mongoose-connector",
     "resilientmq/prisma-connector",
     "hector-ae21/ai_rup-flow",
-    "hector-ae21/ai_sharedgraph"
+    "hector-ae21/ai_sharedgraph",
+    "marketplace/actions/octoform-policy-check"
   ]
 }

@@ -100,7 +100,7 @@ export interface Contact {
   url: string;
 }
 
-export type NavId = "projects" | "security" | "about" | "contact";
+export type NavId = "projects" | "packages" | "security" | "about" | "contact";
 
 /** What the project list can be narrowed to. */
 export type FilterId = ProjectGroupId | "skills";

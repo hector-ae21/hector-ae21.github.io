@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://hector-ae21.github.io/sitemap.xml

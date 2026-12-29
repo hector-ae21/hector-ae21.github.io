@@ -1,4 +1,5 @@
 import type { Project, ProjectGroupId } from "../types/content";
+import { SITE_URL } from "./site";
 
 export const projectGroups: readonly ProjectGroupId[] = ["governance", "events", "data", "moodle"];
 
@@ -10,7 +11,7 @@ export const projects: readonly Project[] = [
     group: "governance",
     name: "Octoform",
     role: "author",
-    docs: "https://hector-ae21.github.io/octoform-docs/",
+    docs: `${SITE_URL}/octoform-docs/`,
     code: "https://github.com/hector-ae21/octoform",
     npm: "@hector21/octoform",
     install: "npm install --global @hector21/octoform",
@@ -20,7 +21,7 @@ export const projects: readonly Project[] = [
     group: "governance",
     name: "Kitsuform",
     role: "author",
-    docs: "https://hector-ae21.github.io/kitsuform-docs/",
+    docs: `${SITE_URL}/kitsuform-docs/`,
     code: "https://github.com/hector-ae21/kitsuform",
     npm: "@hector21/kitsuform",
     install: "npm install --global @hector21/kitsuform",
@@ -71,7 +72,7 @@ export const projects: readonly Project[] = [
     group: "data",
     name: "http-response-client",
     role: "author",
-    docs: "https://hector-ae21.github.io/http-response-client-docs/",
+    docs: `${SITE_URL}/http-response-client-docs/`,
     code: "https://github.com/hector-ae21/http-response-client",
     npm: "http-response-client",
     install: "npm install http-response-client",

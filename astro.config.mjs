@@ -1,7 +1,8 @@
 import { defineConfig } from "astro/config";
+import { SITE_URL } from "./src/data/site.ts";
 
 export default defineConfig({
-  site: "https://hector-ae21.github.io",
+  site: SITE_URL,
   output: "static",
   trailingSlash: "ignore",
   devToolbar: { enabled: false },

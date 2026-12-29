@@ -1,13 +1,23 @@
 import { dictionaries } from "../i18n";
-import type { Card, Entry } from "../types/card";
-import type { BundleId, Locale, Project, Skill } from "../types/content";
+import type { Card, CardLink, Entry } from "../types/card";
+import type { BundleId, Locale, Project, ProjectId, Skill, SkillId } from "../types/content";
 import { projectLinks, skillLinks } from "./links";
+import { packagePath, packages } from "./packages";
 import { projects } from "./projects";
+import { routes } from "./routes";
 import { skills } from "./skills";
 
 /** The cards of the project grid, those with a drawing first. */
 export function catalog(lang: Locale, versions: Readonly<Record<string, string>>): Card[] {
   const text = dictionaries[lang].projects;
+  const details = (id: ProjectId | SkillId): CardLink[] => {
+    const label = dictionaries[lang].packages.details;
+    if (id === "moodlePlugins") {
+      return [{ label, url: `${routes.packages[lang]}#moodle-plugins`, icon: "arrowRight" }];
+    }
+    const item = packages.find(({ source }) => Object.values(source)[0] === id);
+    return item ? [{ label, url: packagePath(item.id, lang), icon: "arrowRight" }] : [];
+  };
   const meta = (role: string, pkg: string | undefined): string =>
     [role, pkg && `v${versions[pkg]}`].filter(Boolean).join(" · ");
   const name = (project: Project): string =>
@@ -18,7 +28,7 @@ export function catalog(lang: Locale, versions: Readonly<Record<string, string>>
     name: name(project),
     meta: meta(text.roles[project.role], project.npm),
     sentence: text.sentences[project.id],
-    links: projectLinks(project, text),
+    links: [...details(project.id), ...projectLinks(project, text)],
     command: project.install,
   });
   const skillEntry = (skill: Skill): Entry => ({
@@ -26,7 +36,7 @@ export function catalog(lang: Locale, versions: Readonly<Record<string, string>>
     name: skill.name,
     meta: meta(text.roles.author, skill.npm),
     sentence: text.skills[skill.id],
-    links: skillLinks(skill, text),
+    links: [...details(skill.id), ...skillLinks(skill, text)],
     command: skill.command,
   });
 

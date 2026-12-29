@@ -14,8 +14,14 @@ const { en, es } = dictionaries;
   <meta slot="head" name="robots" content="noindex" />
   <main class="wrap">
     <h1>{en.notFound.title}</h1>
-    <p>{en.notFound.text} <a href={routes.home.en}>{en.notFound.home}</a></p>
-    <p lang="es">{es.notFound.text} <a href={routes.home.es}>{es.notFound.home}</a></p>
+    <p>
+      {en.notFound.text} <a href={routes.home.en}>{en.notFound.home}</a>
+      · <a href={routes.packages.en}>{en.packages.all}</a>
+    </p>
+    <p lang="es">
+      {es.notFound.text} <a href={routes.home.es}>{es.notFound.home}</a>
+      · <a href={routes.packages.es}>{es.packages.all}</a>
+    </p>
   </main>
 </Base>
 

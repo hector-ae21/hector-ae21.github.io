@@ -1,4 +1,5 @@
 import type { Skill } from "../types/content";
+import { SITE_URL } from "./site";
 
 export const skills: readonly Skill[] = [
   {
@@ -9,7 +10,7 @@ export const skills: readonly Skill[] = [
       kind: "agensiFree",
       url: "https://www.agensi.io/skills/rup-flow-rup-documentation-from-requirements",
     },
-    docs: "https://hector-ae21.github.io/ai_rup-flow-docs/",
+    docs: `${SITE_URL}/ai_rup-flow-docs/`,
     code: { url: "https://github.com/hector-ae21/ai_rup-flow", available: true },
     command: "npx skills add hector-ae21/ai_rup-flow",
     featured: true,
@@ -23,14 +24,14 @@ export const skills: readonly Skill[] = [
       kind: "agensiPaid",
       url: "https://www.agensi.io/skills/rup-flow-pro-complete-rup-workflow-both-ways",
     },
-    docs: "https://hector-ae21.github.io/ai_rup-flow-docs/",
+    docs: `${SITE_URL}/ai_rup-flow-docs/`,
   },
   {
     id: "sharedgraph",
     name: "sharedgraph",
     published: true,
     npm: "sharedgraph",
-    docs: "https://hector-ae21.github.io/ai_sharedgraph-docs/",
+    docs: `${SITE_URL}/ai_sharedgraph-docs/`,
     code: { url: "https://github.com/hector-ae21/ai_sharedgraph", available: true },
     command: "npm install --global sharedgraph",
   },

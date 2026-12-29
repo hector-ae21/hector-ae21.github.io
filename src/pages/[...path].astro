@@ -1,24 +1,31 @@
 ---
 import Page from "../components/Page.astro";
+import { packagePath, packages } from "../data/packages";
 import { locales, pages, routes } from "../data/routes";
 import type { Locale } from "../types/content";
+import type { PackageId } from "../types/package";
 import type { PageId } from "../types/routes";
 
 export function getStaticPaths() {
-  return pages.flatMap((page) =>
-    locales.map((lang) => ({
-      params: { path: routes[page][lang].replace(/^\/|\/$/g, "") || undefined },
-      props: { lang, page },
-    })),
-  );
+  const entry = (address: string, props: { lang: Locale; page: PageId; item?: PackageId }) => ({
+    params: { path: address.replace(/^\/|\/$/g, "") || undefined },
+    props,
+  });
+  return locales.flatMap((lang) => [
+    ...pages.map((page) => entry(routes[page][lang], { lang, page })),
+    ...packages.map(({ id }) =>
+      entry(packagePath(id, lang), { lang, page: "packages", item: id }),
+    ),
+  ]);
 }
 
 interface Props {
   lang: Locale;
   page: PageId;
+  item?: PackageId;
 }
 
-const { lang, page } = Astro.props;
+const { lang, page, item } = Astro.props;
 ---
 
-<Page lang={lang} page={page} />
+<Page lang={lang} page={page} item={item} />

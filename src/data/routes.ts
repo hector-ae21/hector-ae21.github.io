@@ -5,6 +5,7 @@ import type { PageId } from "../types/routes";
 export const routes: Record<PageId, Record<Locale, string>> = {
   home: { en: "/", es: "/es/" },
   projects: { en: "/projects/", es: "/es/proyectos/" },
+  packages: { en: "/packages/", es: "/es/paquetes/" },
   security: { en: "/security/", es: "/es/seguridad/" },
   about: { en: "/about/", es: "/es/sobre-mi/" },
 };

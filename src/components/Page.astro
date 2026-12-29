@@ -1,14 +1,23 @@
 ---
 import { assertPublishable } from "../build/publication";
 import { contacts } from "../data/contacts";
+import {
+  findPackage,
+  packageAddress,
+  packageOgImage,
+  packageSentence,
+} from "../data/packages";
 import { locales, ogImage, routes } from "../data/routes";
 import { portrait, syllabus } from "../data/syllabus";
 import { dictionaries } from "../i18n";
 import Base from "../layouts/Base.astro";
 import type { Locale } from "../types/content";
+import type { PackageId } from "../types/package";
 import type { PageId } from "../types/routes";
 import AboutView from "../views/AboutView.astro";
 import HomeView from "../views/HomeView.astro";
+import PackagesView from "../views/PackagesView.astro";
+import PackageView from "../views/PackageView.astro";
 import ProjectsView from "../views/ProjectsView.astro";
 import SecurityView from "../views/SecurityView.astro";
 import Contact from "./Contact.astro";
@@ -18,14 +27,25 @@ import Nav from "./Nav.astro";
 interface Props {
   lang: Locale;
   page: PageId;
+  /** Package the page is about, for the pages under the packages section. */
+  item?: PackageId | undefined;
 }
 
-const { lang, page } = Astro.props;
+const { lang, page, item } = Astro.props;
 const text = dictionaries[lang];
-const meta = text.meta.pages[page];
+const detail = item && findPackage(item);
+const meta = detail
+  ? {
+      title: `${detail.name} · ${text.identity.name}`,
+      description: `${packageSentence(detail, lang)} ${text.packages.pageDescription}`,
+    }
+  : text.meta.pages[page];
+const address = item ? packageAddress(item) : routes[page];
+const image = item ? packageOgImage(item, lang) : ogImage(page, lang);
 const views = {
   home: HomeView,
   projects: ProjectsView,
+  packages: PackagesView,
   security: SecurityView,
   about: AboutView,
 };
@@ -59,22 +79,22 @@ const person = {
   lang={lang}
   title={meta.title}
   description={meta.description}
-  spanish={lang === "en" ? routes[page].es : undefined}
+  spanish={lang === "en" ? address.es : undefined}
 >
   <Fragment slot="head">
-    <link rel="canonical" href={absolute(routes[page][lang])} />
+    <link rel="canonical" href={absolute(address[lang])} />
     {
       locales.map((locale) => (
-        <link rel="alternate" hreflang={locale} href={absolute(routes[page][locale])} />
+        <link rel="alternate" hreflang={locale} href={absolute(address[locale])} />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={absolute(routes[page].en)} />
-    <meta property="og:type" content="profile" />
+    <link rel="alternate" hreflang="x-default" href={absolute(address.en)} />
+    <meta property="og:type" content={item ? "website" : "profile"} />
     <meta property="og:title" content={meta.title} />
     <meta property="og:description" content={meta.description} />
-    <meta property="og:url" content={absolute(routes[page][lang])} />
+    <meta property="og:url" content={absolute(address[lang])} />
     <meta property="og:locale" content={lang === "en" ? "en_US" : "es_ES"} />
-    <meta property="og:image" content={absolute(ogImage(page, lang))} />
+    <meta property="og:image" content={absolute(image)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={text.meta.ogImageAlt} />
@@ -83,12 +103,12 @@ const person = {
   </Fragment>
 
   <a class="skip" href="#main">{text.header.skipToContent}</a>
-  <Nav lang={lang} page={page} />
+  <Nav lang={lang} page={page} address={address} />
   <main id="main" tabindex="-1">
-    <View lang={lang} />
+    {item ? <PackageView lang={lang} item={item} /> : <View lang={lang} />}
   </main>
   <Contact lang={lang} />
-  <Footer lang={lang} page={page} />
+  <Footer lang={lang} address={address} />
   <p class="visually-hidden" role="status" data-copy-status></p>
 </Base>
 

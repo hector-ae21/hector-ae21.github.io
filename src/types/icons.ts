@@ -3,6 +3,7 @@ export type IconName =
   | "badge"
   | "book"
   | "check"
+  | "chevron"
   | "close"
   | "code"
   | "copy"
