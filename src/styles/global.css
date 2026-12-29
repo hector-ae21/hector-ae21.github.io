@@ -45,29 +45,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/** A circuit, as in the bands at the top, and a red glow, both fixed behind every page. */
-body::before,
-body::after {
+/** A red glow fixed behind every page, under the network. */
+body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
   content: "";
   pointer-events: none;
-}
-
-body::before {
-  background: var(--muted);
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='192' fill='none' stroke='%23000'%3E%3Cpath d='M24 48h72l48 48h72M96 48V24M144 96v48l-48 48M24 144h48l24-24h48'/%3E%3Ccircle cx='24' cy='48' r='2.5'/%3E%3Ccircle cx='96' cy='48' r='2.5'/%3E%3Ccircle cx='144' cy='96' r='5'/%3E%3Ccircle cx='216' cy='96' r='2.5'/%3E%3Ccircle cx='24' cy='144' r='2.5'/%3E%3Ccircle cx='144' cy='144' r='2.5' fill='%23000' stroke='none'/%3E%3C/svg%3E");
-  mask-size: 240px 192px;
-  opacity: 0.14;
-}
-
-body::after {
   background: radial-gradient(
     60rem circle at 100% 0,
     color-mix(in srgb, var(--accent) 11%, transparent),
     transparent 70%
   );
+}
+
+@media print {
+  body::before {
+    display: none;
+  }
 }
 
 h1,

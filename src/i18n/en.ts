@@ -10,7 +10,7 @@ export const en: Dictionary = {
       home: {
         title: "Hector Arrechea, software engineer and security",
         description:
-          "Hector Arrechea, computer engineer with a master's in cybersecurity, in Santander, Spain. Backend services, integrations, web applications, Moodle plugins and open source.",
+          "Hector Arrechea, computer engineer with a master's in cybersecurity, in Santander, Spain. Open-source tools and libraries, learning platforms, research and teaching.",
       },
       projects: {
         title: "Projects · Hector Arrechea",
@@ -50,10 +50,10 @@ export const en: Dictionary = {
     contact: "Contact",
   },
   hero: {
-    kicker: "Software engineer · Security",
-    title: ["I build software that is", "secure and reliable,", "from the first idea", "to production."],
+    kicker: "Software · Cybersecurity · Research · Teaching",
+    title: ["I build software that is", "secure and reliable.", "I also research it", "and teach it."],
     accent: "secure and reliable",
-    lead: "I'm Hector Arrechea, a computer engineer with a master's in cybersecurity, based in Santander, Spain. I build backend services, integrations between systems, web applications and Moodle plugins, and take them to production with Docker and CI/CD.",
+    lead: "I'm Hector Arrechea, a computer engineer with a master's in cybersecurity. I create open-source tools, libraries and learning platforms, and work as a researcher at CITICAN.",
     projects: "See projects",
   },
   home: {
@@ -75,7 +75,7 @@ export const en: Dictionary = {
     },
     security: {
       title: "Security",
-      text: "Master's in cybersecurity, ISO 27001 auditor, and I teach Cyberintelligence.",
+      text: "Master's in cybersecurity, ISO 27001 auditor and cybersecurity specialist by ISMS Forum.",
     },
     research: {
       title: "Research and teaching",
@@ -284,14 +284,14 @@ export const en: Dictionary = {
     iso27001: { title: "ISO 27001 auditor", detail: "Information security management" },
     ismsForum: { title: "Cybersecurity specialist", detail: "ISMS Forum" },
     phd: {
-      title: "PhD, just started",
+      title: "PhD in Engineering and Project Management, just started",
       detail:
         "Universidad Europea del Atlántico. Quality assurance and continuous auditing in event-driven architectures.",
     },
     citican: { title: "Researcher", detail: "CITICAN" },
     cyberintelligence: {
-      title: "I teach Cyberintelligence",
-      detail: "Course materials are public, written in Spanish",
+      title: "I teach",
+      detail: "Some of the materials are public, written in Spanish",
     },
   },
   organizations: {

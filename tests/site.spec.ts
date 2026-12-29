@@ -206,6 +206,34 @@ test("the network moves when motion is welcome", async ({ page }) => {
   await expect.poll(frame).not.toBe(first);
 });
 
+test("the network scrolls with the content, in the same frame", async ({ page }) => {
+  await page.goto("/about/");
+  await page.evaluate(() => document.fonts.ready);
+  /** Pixels of a strip of the drawing, one frame after scrolling to a position. */
+  const strip = (scroll: number, top: number): Promise<string> =>
+    page.evaluate(
+      async ([position, from]) => {
+        window.scrollTo({ top: position!, behavior: "instant" });
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+        const canvas = document.querySelector("canvas")!;
+        const image = canvas.getContext("2d")!.getImageData(0, from!, canvas.width, 300);
+        return image.data.join();
+      },
+      [scroll, top],
+    );
+  const before = await strip(0, 400);
+
+  expect(before).toMatch(/[1-9]/);
+  expect(await strip(300, 100)).toBe(before);
+});
+
+test("the network is not printed", async ({ page }) => {
+  await page.goto("/");
+  await page.emulateMedia({ media: "print" });
+
+  await expect(page.locator("canvas")).toBeHidden();
+});
+
 test("the layout does not shift while the page loads", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");

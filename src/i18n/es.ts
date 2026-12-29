@@ -10,7 +10,7 @@ export const es: Dictionary = {
       home: {
         title: "Hector Arrechea, ingeniero de software y seguridad",
         description:
-          "Hector Arrechea, ingeniero informático con máster en Ciberseguridad, en Santander, España. Servicios backend, integraciones, aplicaciones web, plugins de Moodle y código abierto.",
+          "Hector Arrechea, ingeniero informático con máster en Ciberseguridad, en Santander, España. Herramientas y librerías de código abierto, plataformas educativas, investigación y docencia.",
       },
       projects: {
         title: "Proyectos · Hector Arrechea",
@@ -50,10 +50,10 @@ export const es: Dictionary = {
     contact: "Contacto",
   },
   hero: {
-    kicker: "Ingeniero de software · Seguridad",
-    title: ["Construyo software", "seguro y fiable,", "de la primera idea", "a producción."],
+    kicker: "Software · Ciberseguridad · Investigación · Docencia",
+    title: ["Construyo software", "seguro y fiable.", "También lo investigo", "y lo enseño."],
     accent: "seguro y fiable",
-    lead: "Soy Hector Arrechea, ingeniero informático con un máster en Ciberseguridad, en Santander, España. Desarrollo servicios backend, integraciones entre sistemas, aplicaciones web y plugins de Moodle, y los llevo a producción con Docker y CI/CD.",
+    lead: "Soy Hector Arrechea, ingeniero informático con un máster en Ciberseguridad. Creo herramientas de código abierto, librerías y plataformas educativas, y trabajo como investigador en CITICAN.",
     projects: "Ver proyectos",
   },
   home: {
@@ -75,7 +75,7 @@ export const es: Dictionary = {
     },
     security: {
       title: "Seguridad",
-      text: "Máster en Ciberseguridad, auditor ISO 27001 y profesor de Ciberinteligencia.",
+      text: "Máster en Ciberseguridad, auditor ISO 27001 y especialista en ciberseguridad por ISMS Forum.",
     },
     research: {
       title: "Investigación y docencia",
@@ -285,14 +285,14 @@ export const es: Dictionary = {
     iso27001: { title: "Auditor ISO 27001", detail: "Gestión de la seguridad de la información" },
     ismsForum: { title: "Especialista en ciberseguridad", detail: "ISMS Forum" },
     phd: {
-      title: "Doctorado, recién empezado",
+      title: "Doctorado en Ingeniería y Gestión de Proyectos, recién empezado",
       detail:
         "Universidad Europea del Atlántico. Aseguramiento de la calidad y auditoría continua en arquitecturas dirigidas por eventos.",
     },
     citican: { title: "Investigador", detail: "CITICAN" },
     cyberintelligence: {
-      title: "Doy clase de Ciberinteligencia",
-      detail: "Los materiales del curso son públicos",
+      title: "Doy clases",
+      detail: "Parte de los materiales es pública",
     },
   },
   organizations: {
