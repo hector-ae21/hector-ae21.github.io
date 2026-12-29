@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,18 +71,25 @@ await tab.route(`${ORIGIN}/**`, async (route) => {
     contentType: TYPES[extname(path)],
   });
 });
-/** Every page of the built site, as its sitemap lists them. */
+/**
+ * Every page of the built site that declares an image of its own. Those already drawn are left
+ * alone unless `--all` asks for every one again.
+ */
+const all = process.argv.includes("--all");
 const sitemap = await readFile(new URL("dist/sitemap.xml", root), "utf8");
 for (const [, location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
-  await tab.goto(`${ORIGIN}${new URL(location).pathname}`, { waitUntil: "networkidle" });
-  const image = await tab.locator('meta[property="og:image"]').getAttribute("content");
+  const { pathname } = new URL(location);
+  const html = await readFile(new URL(`dist${pathname}index.html`, root), "utf8");
+  const image = /<meta name="card-image" content="([^"]+)"/.exec(html)?.[1];
+  if (!image) continue;
+  const target = new URL(`public${image}`, root);
+  if (!all && existsSync(target)) continue;
+  await tab.goto(`${ORIGIN}${pathname}`, { waitUntil: "networkidle" });
   await tab.evaluate(card, new URL(SITE_URL).host);
   await tab.evaluate(async () => {
     await Promise.all([...document.images].map((item) => item.decode()));
     await document.fonts.ready;
   });
-  await tab.screenshot({
-    path: fileURLToPath(new URL(`public${new URL(image).pathname}`, root)),
-  });
+  await tab.screenshot({ path: fileURLToPath(target) });
 }
 await browser.close();

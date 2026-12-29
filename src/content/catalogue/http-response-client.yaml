@@ -1,0 +1,49 @@
+name: http-response-client
+kind: library
+topics:
+  - data
+sentence:
+  en: Your server throws typed HTTP errors and the code calling the API gets the same errors back.
+  es: Tu servidor lanza errores HTTP tipados y el código que llama a la API recibe esos mismos errores.
+role: author
+version:
+  npm: http-response-client
+license: MIT
+requires:
+  - Node.js >=20
+install:
+  - via: npm
+    commands:
+      - npm install http-response-client
+listings:
+  npm: https://www.npmjs.com/package/http-response-client
+  githubReleases: https://github.com/hector-ae21/http-response-client/releases
+code: https://github.com/hector-ae21/http-response-client
+site:
+  en: https://hector-ae21.github.io/http-response-client-docs/
+  es: https://hector-ae21.github.io/http-response-client-docs/latest/es/
+docs:
+  - label: getStarted
+    url:
+      en: https://hector-ae21.github.io/http-response-client-docs/latest/getting-started/
+      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/getting-started/
+  - label: guides
+    url:
+      en: https://hector-ae21.github.io/http-response-client-docs/latest/guides/
+      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/guides/
+  - label: frameworks
+    url:
+      en: https://hector-ae21.github.io/http-response-client-docs/latest/frameworks/
+      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/frameworks/
+  - label: reference
+    url:
+      en: https://hector-ae21.github.io/http-response-client-docs/latest/reference/
+      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/reference/
+  - label: architecture
+    url:
+      en: https://hector-ae21.github.io/http-response-client-docs/latest/architecture/
+      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/architecture/
+  - label: changelog
+    url: https://github.com/hector-ae21/http-response-client/blob/HEAD/CHANGELOG.md
+related:
+  - prisma-autoread

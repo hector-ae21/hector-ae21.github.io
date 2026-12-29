@@ -1,0 +1,51 @@
+name: "@resilientmq/prisma-connector"
+kind: library
+topics:
+  - events
+sentence:
+  en: The store for PostgreSQL, MySQL, MariaDB and SQLite, through Prisma.
+  es: El almacén para PostgreSQL, MySQL, MariaDB y SQLite, con Prisma.
+role: author
+version:
+  npm: "@resilientmq/prisma-connector"
+license: MIT
+requires:
+  - Node.js >=20.19
+  - "@resilientmq/core ^3.0.0"
+  - "@prisma/client >=6.19 <8 | @prisma/orm-postgres >=8 <9"
+install:
+  - via: npm
+    commands:
+      - npm install @resilientmq/core @resilientmq/prisma-connector @prisma/client@7
+      - npm install -D prisma@7
+      - node node_modules/@resilientmq/prisma-connector/dist/cli.js init
+listings:
+  npm: https://www.npmjs.com/package/@resilientmq/prisma-connector
+  githubReleases: https://github.com/resilientmq/prisma-connector/releases
+code: https://github.com/resilientmq/prisma-connector
+docs:
+  - label: getStarted
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-prisma-connector/getting-started/installation/
+      es: https://docs.didactika.org/es/packages/resilientmq-prisma-connector/getting-started/installation/
+  - label: firstUse
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-prisma-connector/getting-started/first-use/
+      es: https://docs.didactika.org/es/packages/resilientmq-prisma-connector/getting-started/first-use/
+  - label: troubleshooting
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-prisma-connector/guides/troubleshooting/
+      es: https://docs.didactika.org/es/packages/resilientmq-prisma-connector/guides/troubleshooting/
+  - label: reference
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-prisma-connector/reference/api/
+      es: https://docs.didactika.org/es/packages/resilientmq-prisma-connector/reference/api/
+  - label: architecture
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-prisma-connector/technical/
+      es: https://docs.didactika.org/es/packages/resilientmq-prisma-connector/technical/
+  - label: changelog
+    url: https://github.com/resilientmq/prisma-connector/blob/HEAD/CHANGELOG.md
+related:
+  - resilientmq-core
+  - resilientmq-mongoose-connector

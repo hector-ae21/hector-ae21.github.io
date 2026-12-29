@@ -15,6 +15,7 @@
     "build:preview": "astro check && astro build --mode preview",
     "preview": "astro preview",
     "test": "vitest run",
+    "test:scale": "vitest run tests/scale.test.ts",
     "check:links": "node scripts/check-links.mjs",
     "test:a11y": "playwright test",
     "verify": "npm run build:preview && npm test && npm run check:links && npm run check:size && npm run test:a11y",

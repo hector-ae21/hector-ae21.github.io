@@ -1,0 +1,56 @@
+name: rup-flow
+kind: skill
+topics:
+  - code
+featured: 3
+visual: model
+sentence:
+  en: Turns requirements into basic RUP documentation with PlantUML diagrams, with any AI coding agent.
+  es: Convierte requisitos en documentación RUP básica con diagramas PlantUML, con cualquier agente de código.
+role: author
+version:
+  release: hector-ae21/ai_rup-flow
+license: MIT
+requires:
+  - Node.js >=18
+install:
+  - via: Claude Code
+    commands:
+      - /plugin marketplace add hector-ae21/ai_rup-flow
+      - /plugin install rup-flow@rup-flow
+  - via: Agent Skills
+    commands:
+      - npx skills add hector-ae21/ai_rup-flow
+command: npx skills add hector-ae21/ai_rup-flow
+listings:
+  githubReleases: https://github.com/hector-ae21/ai_rup-flow/releases
+  claudePlugin: https://github.com/hector-ae21/ai_rup-flow
+  agensi: https://www.agensi.io/skills/rup-flow-rup-documentation-from-requirements
+code: https://github.com/hector-ae21/ai_rup-flow
+site:
+  en: https://hector-ae21.github.io/ai_rup-flow-docs/
+  es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/
+docs:
+  - label: getStarted
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/getting-started/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/getting-started/
+  - label: guides
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/guides/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/guides/
+  - label: reference
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/reference/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/reference/
+  - label: architecture
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/architecture/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/architecture/
+  - label: changelog
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/releases/changelog/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/releases/changelog/
+related:
+  - rup-flow-pro
+  - sharedgraph

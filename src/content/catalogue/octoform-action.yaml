@@ -1,0 +1,33 @@
+name: Octoform Action
+kind: action
+topics:
+  - governance
+sentence:
+  en: Shows the plan in the pull request that changes your policy, without applying anything.
+  es: Muestra el plan en la pull request que cambia tu política, sin aplicar nada.
+role: author
+version:
+  release: hector-ae21/octoform-action
+license: MIT
+requires:
+  - Node.js 24 (action runtime)
+  - npm on the runner
+install:
+  - via: GitHub Actions
+    commands:
+      - "uses: hector-ae21/octoform-action@v1"
+listings:
+  githubReleases: https://github.com/hector-ae21/octoform-action/releases
+  githubMarketplace: https://github.com/marketplace/actions/octoform-policy-check
+code: https://github.com/hector-ae21/octoform-action
+docs:
+  - label: readme
+    url: https://github.com/hector-ae21/octoform-action/blob/HEAD/README.md
+  - label: guides
+    url:
+      en: https://hector-ae21.github.io/octoform-docs/latest/automation/octoform-action/
+      es: https://hector-ae21.github.io/octoform-docs/latest/es/automation/octoform-action/
+  - label: changelog
+    url: https://github.com/hector-ae21/octoform-action/blob/HEAD/CHANGELOG.md
+related:
+  - octoform

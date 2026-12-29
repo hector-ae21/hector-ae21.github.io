@@ -1,0 +1,55 @@
+name: rup-flow Pro
+kind: skill
+topics:
+  - code
+sentence:
+  en: "The complete RUP workflow: domain model, design and traceability, from documents to code and back."
+  es: "El flujo RUP completo: modelo de dominio, diseño y trazabilidad, de los documentos al código y al revés."
+role: author
+version:
+  fixed: 2.2.1
+license: null
+requires:
+  - Node.js >=18
+install:
+  - via: Claude Code
+    commands:
+      - unzip rup-flow-pro-2.2.1.zip -d ~/.claude/skills
+    note:
+      text:
+        en: rup-flow Pro is paid. Get the ZIP on Agensi, then unzip it.
+        es: rup-flow Pro es de pago. Consigue el ZIP en Agensi y descomprímelo.
+      listing: agensi
+  - via: Codex, Gemini CLI
+    commands:
+      - unzip rup-flow-pro-2.2.1.zip -d ~/.agents/skills
+    note:
+      text:
+        en: rup-flow Pro is paid. Get the ZIP on Agensi, then unzip it.
+        es: rup-flow Pro es de pago. Consigue el ZIP en Agensi y descomprímelo.
+      listing: agensi
+listings:
+  agensi: https://www.agensi.io/skills/rup-flow-pro-complete-rup-workflow-both-ways
+docs:
+  - label: overview
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/
+  - label: getPro
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/get-pro/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/get-pro/
+  - label: compare
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/compare/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/compare/
+  - label: documentationSet
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/documentation-set/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/documentation-set/
+  - label: changelog
+    url:
+      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/versions/
+      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/versions/
+related:
+  - rup-flow

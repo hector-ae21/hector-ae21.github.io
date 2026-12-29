@@ -1,0 +1,19 @@
+name:
+  en: Service manager
+  es: Gestor de servicios
+kind: moodle-plugin
+topics:
+  - administration
+component: local_servicemanager
+sentence:
+  en: Creates and manages web services from versioned YAML schemas.
+  es: Crea y gestiona servicios web a partir de esquemas YAML versionados.
+version:
+  release: didactika/moodle-local_servicemanager
+listings:
+  githubReleases: https://github.com/didactika/moodle-local_servicemanager/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/local-servicemanager/
+      es: https://docs.didactika.org/es/plugins/local-servicemanager/

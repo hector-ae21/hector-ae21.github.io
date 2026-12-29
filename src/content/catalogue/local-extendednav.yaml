@@ -1,0 +1,19 @@
+name:
+  en: Extended navigation
+  es: Navegación ampliada
+kind: moodle-plugin
+topics:
+  - administration
+component: local_extendednav
+sentence:
+  en: Shapes every navigation of Moodle and keeps users on the pages meant for them.
+  es: Da forma a las navegaciones de Moodle y mantiene a cada usuario en sus páginas.
+version:
+  release: didactika/moodle-local_extendednav
+listings:
+  githubReleases: https://github.com/didactika/moodle-local_extendednav/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/local-extendednav/
+      es: https://docs.didactika.org/es/plugins/local-extendednav/

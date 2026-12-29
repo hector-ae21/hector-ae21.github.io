@@ -2,19 +2,18 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { addresses, packageSentence, packages } from "../src/data/packages";
-import { platforms } from "../src/data/platforms";
+import { decodeEntry } from "../src/catalogue/entry";
 import { SITE_URL } from "../src/data/site";
-import releases from "../src/data/releases.json";
-import versions from "../src/data/versions.json";
+import type { IndexRow } from "../src/types/catalogue";
 import allowlist from "./public-repositories.json";
+import { builtAddresses } from "./support/sitemap";
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
 
 /** Text of every built file that can carry a link. */
 function built(): string[] {
   return readdirSync(dist, { recursive: true, encoding: "utf8" })
-    .filter((file) => /\.(html|js|xml|txt|css)$/.test(file))
+    .filter((file) => /\.(html|js|json|xml|txt|css)$/.test(file))
     .map((file) => readFileSync(join(dist, file), "utf8"));
 }
 
@@ -71,7 +70,7 @@ describe("built site", () => {
 const page = (path: string): string => readFileSync(join(dist, path, "index.html"), "utf8");
 
 describe("every page", () => {
-  const all = addresses().flatMap((address) =>
+  const all = builtAddresses().flatMap((address) =>
     Object.entries(address).map(([lang, path]) => ({ lang, path, address })),
   );
 
@@ -87,6 +86,17 @@ describe("every page", () => {
     }
     expect(existsSync(join(dist, new URL(image).pathname))).toBe(true);
     expect(sitemap).toContain(`<loc>${SITE_URL}${entry.path}</loc>`);
+  });
+
+  it("lists every built page in the sitemap", () => {
+    const listed = new Set(all.map(({ path }) => path));
+    const unlisted = readdirSync(dist, { recursive: true, encoding: "utf8" })
+      .map((file) => file.replaceAll("\\", "/"))
+      .filter((file) => file.endsWith("index.html"))
+      .map((file) => `/${file.replace(/index\.html$/, "")}`)
+      .filter((path) => !listed.has(path));
+
+    expect(unlisted).toEqual([]);
   });
 
   it.each(["en", "es"])("has a title and a description of its own in %s", (language) => {
@@ -106,16 +116,38 @@ describe("every page", () => {
   });
 });
 
-describe("packages", () => {
-  it.each(packages)("$name has a sentence, a place to get it and a version source", (item) => {
-    expect(packageSentence(item, "en")).toBeTruthy();
-    expect(Object.keys(item.listings).filter((key) => !(key in platforms))).toEqual([]);
-    expect(Object.keys(item.listings).length).toBeGreaterThan(0);
-    if ("npm" in item.version) expect(versions).toHaveProperty([item.version.npm]);
-    if ("release" in item.version) expect(releases).toHaveProperty([item.version.release]);
+const slugs = readdirSync(new URL("../src/content/catalogue", import.meta.url)).map((file) =>
+  file.replace(/\.\w+$/, ""),
+);
+
+describe("the catalogue", () => {
+  it.each([
+    ["en", "/packages/"],
+    ["es", "/es/paquetes/"],
+  ])("indexes every file in %s, with a sentence and a place to get it", (lang, base) => {
+    const rows = JSON.parse(readFileSync(join(dist, `catalogue.${lang}.json`), "utf8")) as IndexRow[];
+    const entries = rows.map(decodeEntry);
+
+    expect(entries).toHaveLength(slugs.length);
+    for (const entry of entries) {
+      expect(entry.sentence, entry.name).toBeTruthy();
+      expect(entry.platforms.length, entry.name).toBeGreaterThan(0);
+      if (entry.href.startsWith(base)) expect(existsSync(join(dist, entry.href))).toBe(true);
+    }
   });
 
+  it.each(["kind/library", "kind/moodle-plugin", "topic/events"])(
+    "has a static page for %s in both languages",
+    (listing) => {
+      const [segment, value] = listing.split("/");
+      const address = builtAddresses().find(({ en }) => en === `/packages/${segment}/${value}/`)!;
+
+      expect(address.es).toMatch(/^\/es\/paquetes\/(tipo|tema)\//);
+      expect(page(address.es)).toContain('class="card item"');
+    },
+  );
+
   it("leaves the paused client without a page", () => {
-    expect(packages.map((item) => item.slug)).not.toContain("moodle-client");
+    expect(builtAddresses().map(({ en }) => en)).not.toContain("/packages/moodle-client/");
   });
 });

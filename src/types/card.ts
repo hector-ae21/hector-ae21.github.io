@@ -21,7 +21,6 @@ export interface Entry {
 /** One card of the project grid. */
 export interface Card extends Entry {
   group: FilterId;
-  featured: boolean;
   visual: VisualId | undefined;
   /** Projects listed inside this card. */
   parts: readonly Entry[];

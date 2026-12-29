@@ -1,0 +1,50 @@
+name: "@didactika/prisma-autoread"
+kind: library
+topics:
+  - data
+sentence:
+  en: One declaration gives you search endpoints over a Prisma model, with filtering, sorting and pagination.
+  es: Con una sola declaración tienes endpoints de búsqueda sobre un modelo de Prisma, con filtros, orden y paginación.
+role: leadContributor
+version:
+  npm: "@didactika/prisma-autoread"
+license: MIT
+requires:
+  - Node.js >=20
+  - "@prisma/client >=5.0.0"
+install:
+  - via: npm
+    commands:
+      - npm install @didactika/prisma-autoread @prisma/client
+      - npm install express
+      - npx prisma generate
+listings:
+  npm: https://www.npmjs.com/package/@didactika/prisma-autoread
+  githubReleases: https://github.com/didactika/prisma-autoread/releases
+code: https://github.com/didactika/prisma-autoread
+docs:
+  - label: getStarted
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-autoread/getting-started/installation/
+      es: https://docs.didactika.org/es/packages/prisma-autoread/getting-started/installation/
+  - label: firstUse
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-autoread/getting-started/first-use/
+      es: https://docs.didactika.org/es/packages/prisma-autoread/getting-started/first-use/
+  - label: troubleshooting
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-autoread/guides/troubleshooting/
+      es: https://docs.didactika.org/es/packages/prisma-autoread/guides/troubleshooting/
+  - label: reference
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-autoread/reference/api/
+      es: https://docs.didactika.org/es/packages/prisma-autoread/reference/api/
+  - label: architecture
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-autoread/technical/
+      es: https://docs.didactika.org/es/packages/prisma-autoread/technical/
+  - label: changelog
+    url: https://github.com/didactika/prisma-autoread/blob/HEAD/CHANGELOG.md
+related:
+  - prisma-entity
+  - http-response-client

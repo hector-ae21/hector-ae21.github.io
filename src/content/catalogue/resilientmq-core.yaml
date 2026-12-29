@@ -1,0 +1,49 @@
+name: "@resilientmq/core"
+kind: library
+topics:
+  - events
+featured: 2
+visual: retry
+sentence:
+  en: RabbitMQ events with publisher confirms, bounded retries, a dead-letter queue and a transactional outbox.
+  es: Eventos de RabbitMQ con confirmación del publicador, reintentos limitados, cola de mensajes muertos y outbox transaccional.
+role: author
+version:
+  npm: "@resilientmq/core"
+license: MIT
+requires:
+  - Node.js >=18
+install:
+  - via: npm
+    commands:
+      - npm install @resilientmq/core
+listings:
+  npm: https://www.npmjs.com/package/@resilientmq/core
+  githubReleases: https://github.com/resilientmq/core/releases
+code: https://github.com/resilientmq/core
+docs:
+  - label: getStarted
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-core/getting-started/installation/
+      es: https://docs.didactika.org/es/packages/resilientmq-core/getting-started/installation/
+  - label: firstUse
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-core/getting-started/first-use/
+      es: https://docs.didactika.org/es/packages/resilientmq-core/getting-started/first-use/
+  - label: troubleshooting
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-core/guides/troubleshooting/
+      es: https://docs.didactika.org/es/packages/resilientmq-core/guides/troubleshooting/
+  - label: reference
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-core/reference/consumer/
+      es: https://docs.didactika.org/es/packages/resilientmq-core/reference/consumer/
+  - label: architecture
+    url:
+      en: https://docs.didactika.org/en/packages/resilientmq-core/technical/
+      es: https://docs.didactika.org/es/packages/resilientmq-core/technical/
+  - label: changelog
+    url: https://github.com/resilientmq/core/blob/HEAD/CHANGELOG.md
+related:
+  - resilientmq-mongoose-connector
+  - resilientmq-prisma-connector

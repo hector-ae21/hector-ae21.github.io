@@ -1,8 +1,8 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
-import { addresses } from "../src/data/packages";
+import { builtAddresses } from "./support/sitemap";
 
-const paths = addresses().flatMap((address) => Object.values(address));
+const paths = builtAddresses().flatMap((address) => Object.values(address));
 const themes = ["light", "dark"] as const;
 const widths = [320, 360, 390, 768, 1024, 1280, 1440, 1920];
 
@@ -302,27 +302,25 @@ test("a package page switches language and follows the browser", async ({ page }
   await expect(page).toHaveURL(/\/es\/paquetes\/sharedgraph\/#install-title$/);
 });
 
-test("the list of packages folds on a phone", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+test("a package page leads back through its topic", async ({ page }) => {
   await page.goto("/packages/octoform/");
-  const list = page.locator("aside details");
+  const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
 
-  await expect(list.getByRole("link", { name: "Kitsuform" })).toBeHidden();
-  await list.locator("summary").click();
-  expect(await violations(page)).toEqual([]);
-  await list.getByRole("link", { name: "Kitsuform" }).click();
+  await crumbs.getByRole("link", { name: "Governance" }).click();
 
-  await expect(page).toHaveURL(/\/packages\/kitsuform\/$/);
+  await expect(page).toHaveURL(/\/packages\/topic\/governance\/$/);
+  await expect(page.getByRole("heading", { level: 3, name: "Kitsuform" })).toBeVisible();
 });
 
-test("what is published where becomes a list on a phone", async ({ page }) => {
+test("a platform tile narrows the catalogue to what is published there", async ({ page }) => {
   await page.goto("/packages/");
-  await expect(page.getByRole("link", { name: "Kitsuform on npm" })).toBeVisible();
 
-  await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator("#where").getByRole("link", { name: /Agensi/ }).click();
 
-  await expect(page.getByRole("link", { name: "Kitsuform on npm" })).toBeHidden();
-  await expect(page.locator("#where").getByRole("link", { name: "npm Kitsuform" })).toBeVisible();
+  await expect(page).toHaveURL(/\/packages\/\?platform=agensi$/);
+  await expect(page.locator(".item-name")).toHaveText(["rup-flow", "rup-flow Pro"], {
+    ignoreCase: true,
+  });
 });
 
 test("a package page does not shift while it loads", async ({ page }) => {

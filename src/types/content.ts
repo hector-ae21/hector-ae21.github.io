@@ -33,8 +33,8 @@ export interface Project {
   /** npm package name; drives the npm link and the version shown. */
   npm?: string;
   install?: string;
-  /** Shown on the home page. */
-  featured?: true;
+  /** Slug of its item in the catalogue. */
+  page?: string;
   /** Drawing that tells what it does; a project with one gets a large card. */
   visual?: VisualId;
   /** Project inside whose card this one is listed. */
@@ -55,7 +55,8 @@ export interface Skill {
   docs?: string;
   /** Command that installs the skill. */
   command?: string;
-  featured?: true;
+  /** Slug of its item in the catalogue. */
+  page?: string;
   visual?: VisualId;
   /** Source repository, linked only while it is `available`. */
   code?: { url: string; available: boolean };
