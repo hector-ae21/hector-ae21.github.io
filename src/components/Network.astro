@@ -1,45 +1,61 @@
 ---
-interface Props {
-  /** `hero` fills the first screen of the home page; `band` is the quieter header of a page. */
-  variant: "hero" | "band";
-}
+import { createLayout, grow, seedOf } from "../scripts/network/layout";
+import { toSvg } from "../scripts/network/svg";
 
-const { variant } = Astro.props;
+/** Without JavaScript, one drawing of the first screen stands in for the canvas. */
+const drawing = toSvg(grow(createLayout(seedOf(Astro.url.pathname), 1440, []), 600));
 ---
 
-<div class={`network network-${variant}`} aria-hidden="true">
-  <canvas data-network={variant}></canvas>
+<div aria-hidden="true">
+  <canvas class="network" data-network></canvas>
+  <noscript>
+    <svg class="network-static" viewBox="0 0 1440 600" preserveAspectRatio="xMaxYMin slice">
+      <Fragment set:html={drawing} />
+    </svg>
+  </noscript>
 </div>
 
 <style>
-  .network {
-    position: absolute;
+  .network,
+  .network-static {
     z-index: -1;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    mask-image: linear-gradient(#000 70%, transparent);
-  }
-
-  canvas {
+    top: 0;
+    left: 0;
     display: block;
     width: 100%;
-    height: 100%;
-    border: 0 solid var(--muted);
-    color: var(--accent);
+    pointer-events: none;
   }
 
-  :global(html:not(.js)) .network-hero {
-    mask-image: linear-gradient(90deg, transparent 52%, #000 75%);
+  .network {
+    position: fixed;
+    height: 100lvh;
+    border: 0 solid var(--network-line, var(--muted));
+    color: var(--network-accent, var(--accent));
+  }
+
+  .network-static {
+    position: absolute;
+    height: 37.5rem;
+    color: var(--network-line, var(--muted));
+    opacity: 0.6;
+    mask-composite: intersect;
+    mask-image: linear-gradient(90deg, transparent 52%, #000 80%), linear-gradient(#000 60%, transparent);
   }
 
   @media (max-width: 61.99rem) {
-    :global(html:not(.js)) .network-hero {
+    .network-static {
       display: none;
     }
   }
 
-  :global(html:not(.js)) .network {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='192' fill='none' stroke='%23998a8c' stroke-opacity='.22'%3E%3Cpath d='M24 48h72l48 48h72M96 48V24M144 96v48l-48 48M24 144h48l24-24h48'/%3E%3Ccircle cx='24' cy='48' r='2.5'/%3E%3Ccircle cx='96' cy='48' r='2.5'/%3E%3Ccircle cx='144' cy='96' r='5'/%3E%3Ccircle cx='216' cy='96' r='2.5'/%3E%3Ccircle cx='24' cy='144' r='2.5'/%3E%3Ccircle cx='144' cy='144' r='2.5' fill='%23ff7580' stroke='none'/%3E%3C/svg%3E");
+  @media print {
+    .network,
+    .network-static {
+      display: none;
+    }
   }
 </style>
+
+<script>
+  import "../scripts/network";
+</script>

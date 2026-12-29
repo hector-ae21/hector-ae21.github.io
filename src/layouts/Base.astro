@@ -4,6 +4,7 @@ import "@fontsource-variable/geist-mono";
 import mono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url";
 import sans from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url";
 import "../styles/global.css";
+import Network from "../components/Network.astro";
 import { paletteCss } from "../data/palette";
 import type { Locale } from "../types/content";
 
@@ -54,6 +55,7 @@ const redirect =
     <slot name="head" />
   </head>
   <body>
+    <Network />
     <slot />
   </body>
 </html>

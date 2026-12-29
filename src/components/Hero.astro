@@ -4,7 +4,6 @@ import { routes } from "../data/routes";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
 import Icon from "./Icon.astro";
-import Network from "./Network.astro";
 import Terminal from "./Terminal.astro";
 
 interface Props {
@@ -16,8 +15,7 @@ const { hero } = dictionaries[lang];
 const profiles = contacts.filter((contact) => contact.id === "github" || contact.id === "linkedin");
 ---
 
-<div class="hero">
-  <Network variant="hero" />
+<div class="hero" data-network-top>
   <div class="wrap columns">
     <div data-network-clear>
       <p class="kicker mono"><span class="dot"></span>{hero.kicker}</p>
@@ -61,6 +59,8 @@ const profiles = contacts.filter((contact) => contact.id === "github" || contact
   .hero {
     position: relative;
     isolation: isolate;
+    --network-strength: 1;
+    --network-events: 11;
     margin-top: -64px;
     padding-top: 64px;
     background: linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent), transparent 85%);

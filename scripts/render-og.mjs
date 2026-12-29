@@ -4,6 +4,8 @@ import { extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { SITE_URL } from "../src/data/site.ts";
+import { createLayout, grow, seedOf } from "../src/scripts/network/layout.ts";
+import { toSvg } from "../src/scripts/network/svg.ts";
 
 const root = new URL("../", import.meta.url);
 const ORIGIN = "http://site.test";
@@ -15,8 +17,15 @@ const TYPES = {
   ".webp": "image/webp",
 };
 
+/** The areas of the card that hold text, which the network does not enter. */
+const TEXT = [
+  { left: 60, top: 60, right: 450, bottom: 156 },
+  { left: 50, top: 200, right: 850, bottom: 440 },
+  { left: 60, top: 516, right: 1140, bottom: 566 },
+];
+
 /** The 1200 by 630 card, drawn with the fonts and the dark colors of the built page. */
-function card(host) {
+function card({ host, network }) {
   const read = (selector) => document.querySelector(selector).textContent.trim();
   const name = read(".brand span:last-child");
   const heading = document.querySelector("h1");
@@ -31,16 +40,7 @@ function card(host) {
   document.body.innerHTML = `
     <style>em { color: var(--accent); font-style: normal; }</style>
     <svg width="1200" height="630" fill="none" style="position:fixed;inset:0">
-      <g stroke="var(--muted)" stroke-opacity=".22">
-        <path d="M720 90h120l72 72h168M912 162v120l-48 48H768M1080 162l48 48v144M864 330l96 96h144l48-48M768 330v96l-48 48M960 426v96h120M840 90l48-48h96"/>
-      </g>
-      <g fill="var(--muted)" fill-opacity=".55">
-        <circle cx="720" cy="90" r="4"/><circle cx="840" cy="90" r="4"/><circle cx="912" cy="162" r="4"/>
-        <circle cx="1080" cy="162" r="4"/><circle cx="768" cy="330" r="4"/><circle cx="1128" cy="354" r="4"/>
-        <circle cx="960" cy="426" r="4"/><circle cx="1080" cy="522" r="4"/><circle cx="720" cy="474" r="4"/>
-      </g>
-      <g fill="var(--accent)"><circle cx="912" cy="246" r="7"/><circle cx="1032" cy="426" r="7"/><circle cx="888" cy="42" r="7"/></g>
-      <circle cx="864" cy="330" r="13" stroke="var(--accent)" stroke-width="2"/>
+      <g style="color:var(--muted);mask-image:linear-gradient(105deg,rgb(0 0 0/.45) 35%,#000 75%)">${network}</g>
       <rect x="0" y="624" width="1200" height="6" fill="var(--accent)"/>
     </svg>
     <div style="position:relative;display:flex;flex-direction:column;justify-content:space-between;height:630px;padding:72px 80px">
@@ -85,7 +85,8 @@ for (const [, location] of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const target = new URL(`public${image}`, root);
   if (!all && existsSync(target)) continue;
   await tab.goto(`${ORIGIN}${pathname}`, { waitUntil: "networkidle" });
-  await tab.evaluate(card, new URL(SITE_URL).host);
+  const layout = grow(createLayout(seedOf(pathname), 1200, TEXT), 630);
+  await tab.evaluate(card, { host: new URL(SITE_URL).host, network: toSvg(layout, 17) });
   await tab.evaluate(async () => {
     await Promise.all([...document.images].map((item) => item.decode()));
     await document.fonts.ready;

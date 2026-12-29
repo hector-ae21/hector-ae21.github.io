@@ -1,5 +1,4 @@
 ---
-import Network from "./Network.astro";
 
 interface Props {
   title: string;
@@ -9,8 +8,7 @@ interface Props {
 const { title, intro } = Astro.props;
 ---
 
-<div class="band">
-  <Network variant="band" />
+<div class="band" data-network-top>
   <div class="wrap">
     <h1>{title}</h1>
     <p>{intro}</p>
@@ -21,6 +19,8 @@ const { title, intro } = Astro.props;
   .band {
     position: relative;
     isolation: isolate;
+    --network-strength: 0.65;
+    --network-events: 6;
     margin-top: -64px;
     padding-block: 8.5rem 2rem;
     background: linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent), transparent 90%);
