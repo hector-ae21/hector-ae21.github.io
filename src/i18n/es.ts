@@ -18,7 +18,7 @@ export const es: Dictionary = {
           "Librerías, herramientas de terminal y skills para agentes de código abierto de Hector Arrechea, con su documentación y sus comandos de instalación.",
       },
       packages: {
-        title: "Paquetes · Hector Arrechea",
+        title: "Catálogo · Hector Arrechea",
         description:
           "Todos los paquetes y skills que Hector Arrechea ha publicado o ayuda a mantener: versión, licencia, comandos de instalación, documentación y dónde encontrar cada uno.",
       },
@@ -38,13 +38,13 @@ export const es: Dictionary = {
   header: {
     skipToContent: "Saltar al contenido",
     navigation: "Secciones",
-    language: "Idioma",
+    languageName: "Español",
     darkTheme: "Tema oscuro",
     menu: "Menú",
   },
   nav: {
     projects: "Proyectos",
-    packages: "Paquetes",
+    packages: "Catálogo",
     security: "Seguridad",
     about: "Sobre mí",
     contact: "Contacto",
@@ -141,9 +141,9 @@ export const es: Dictionary = {
     copyFailed: "No se ha copiado",
   },
   packages: {
-    title: "Paquetes",
+    title: "Catálogo",
     intro: "Los paquetes y skills que hago o ayudo a hacer, y dónde conseguir cada uno.",
-    all: "Todos los paquetes",
+    all: "Todo el catálogo",
     details: "Ficha",
     whereTitle: "Dónde encontrarlo",
     whereIntro: "Las plataformas donde se publica. Elige una para ver lo que hay.",
@@ -170,7 +170,7 @@ export const es: Dictionary = {
     related: "Relacionados",
     previous: "Anterior",
     next: "Siguiente",
-    pager: "Más paquetes",
+    pager: "Más del catálogo",
     pageDescription: "Comandos de instalación, versión, licencia y documentación.",
     pluginsTitle: "Plugins de Moodle",
     pluginsIntro: "Plugins que hacemos en Didactika y que tienen versión publicada y documentación.",
@@ -180,7 +180,7 @@ export const es: Dictionary = {
     allSites: "Todas las webs de documentación ({n})",
     portalName: "Documentación de Didactika",
     portalSentence: "Plugins de Moodle, paquetes de npm y servicios, por versión.",
-    search: "Buscar paquetes",
+    search: "Buscar en el catálogo",
     searchPlaceholder: "Nombre, tema o plataforma",
     clearSearch: "Borrar la búsqueda",
     filters: "Filtros",
@@ -270,6 +270,11 @@ export const es: Dictionary = {
     research: "Investigación",
     studies: "Estudios",
     organizations: "Organizaciones",
+    publication: "Artículo en {journal}, {year}",
+    article: "Artículo",
+    publications: {
+      "10.3390/s26051656": "Artículo en coautoría en Sensors, 2026",
+    },
   },
   entries: {
     degree: {
@@ -279,11 +284,6 @@ export const es: Dictionary = {
     masters: { title: "Máster en Ciberseguridad", detail: "UNIR" },
     iso27001: { title: "Auditor ISO 27001", detail: "Gestión de la seguridad de la información" },
     ismsForum: { title: "Especialista en ciberseguridad", detail: "ISMS Forum" },
-    article: {
-      title:
-        "Development of a Machine Learning-Based Predictive Model and Clinically Oriented Web Application for 30-Day Mortality Following Cardiac Surgery",
-      detail: "Artículo en coautoría en Sensors, 2026",
-    },
     phd: {
       title: "Doctorado, recién empezado",
       detail:

@@ -1,0 +1,209 @@
+{
+  "@didactika/prisma-autoread": {
+    "name": "@didactika/prisma-autoread",
+    "description": "Auto-generate Prisma read/search APIs for Express, NestJS, Fastify and Hono — GET/QUERY/POST, filtering, RSQL/OData, aggregations, cursor pagination, OpenAPI, HAL, JSON:API and CSV.",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=20",
+      "@prisma/client >=5.0.0"
+    ],
+    "keywords": [
+      "prisma",
+      "express",
+      "nestjs",
+      "fastify",
+      "hono",
+      "rest",
+      "openapi",
+      "swagger",
+      "filter",
+      "search",
+      "pagination",
+      "cursor",
+      "rsql",
+      "odata",
+      "jsonapi",
+      "hal",
+      "aggregate",
+      "query-method",
+      "middleware",
+      "autoread"
+    ],
+    "repository": "https://github.com/didactika/prisma-autoread"
+  },
+  "@didactika/prisma-entity": {
+    "name": "@didactika/prisma-entity",
+    "description": "TypeScript Entity Framework for Prisma ORM with Active Record pattern, fluent query builder, relation graphs, batch operations, advanced CRUD, search filters, and pagination utilities.",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=18.18",
+      "@prisma/client >=6.0.0 <7.0.0"
+    ],
+    "keywords": [
+      "prisma",
+      "entity",
+      "framework",
+      "orm",
+      "active-record",
+      "query-builder",
+      "graph",
+      "relations",
+      "batch",
+      "typescript",
+      "database",
+      "crud",
+      "search",
+      "filter",
+      "pagination"
+    ],
+    "repository": "https://github.com/didactika/prisma-entity"
+  },
+  "@hector21/kitsuform": {
+    "name": "@hector21/kitsuform",
+    "description": "Declarative plan/apply governance for GitLab: groups, projects and protected branches, from one YAML file",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=24"
+    ],
+    "keywords": [
+      "gitlab",
+      "governance",
+      "project-settings",
+      "compliance",
+      "infrastructure-as-code"
+    ],
+    "repository": "https://github.com/hector-ae21/kitsuform"
+  },
+  "@hector21/octoform": {
+    "name": "@hector21/octoform",
+    "description": "Declarative plan/apply governance for GitHub repositories: settings, branch rules, environments and files, from one YAML file",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=22"
+    ],
+    "keywords": [
+      "github",
+      "governance",
+      "octokit",
+      "rulesets",
+      "branch-protection",
+      "repository-settings",
+      "compliance",
+      "infrastructure-as-code"
+    ],
+    "repository": "https://github.com/hector-ae21/octoform"
+  },
+  "@resilientmq/core": {
+    "name": "@resilientmq/core",
+    "description": "Core logic for resilient RabbitMQ event processing",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=18"
+    ],
+    "keywords": [
+      "resilientmq",
+      "rabbitmq",
+      "amqp",
+      "event",
+      "messaging",
+      "resilience",
+      "typescript"
+    ],
+    "repository": "https://github.com/resilientmq/core"
+  },
+  "@resilientmq/mongoose-connector": {
+    "name": "@resilientmq/mongoose-connector",
+    "description": "MongoDB inbox and outbox persistence for ResilientMQ through Mongoose",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=20.19",
+      "@resilientmq/core ^3.0.0",
+      "mongoose >=8 <10"
+    ],
+    "keywords": [
+      "resilientmq",
+      "rabbitmq",
+      "mongoose",
+      "mongodb",
+      "outbox",
+      "inbox",
+      "resilience",
+      "typescript"
+    ],
+    "repository": "https://github.com/resilientmq/mongoose-connector"
+  },
+  "@resilientmq/prisma-connector": {
+    "name": "@resilientmq/prisma-connector",
+    "description": "Prisma persistence connector for resilient RabbitMQ inbox and outbox processing",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=20.19",
+      "@resilientmq/core ^3.0.0"
+    ],
+    "keywords": [
+      "resilientmq",
+      "rabbitmq",
+      "prisma",
+      "outbox",
+      "inbox",
+      "resilience",
+      "typescript"
+    ],
+    "repository": "https://github.com/resilientmq/prisma-connector"
+  },
+  "http-response-client": {
+    "name": "http-response-client",
+    "description": "HTTP errors for both sides of an API: typed error catalogs, RFC 9457 problem details handlers for Express, Fastify, NestJS, Hono, Koa, hapi and more, and a fetch or axios client",
+    "license": "MIT",
+    "requires": [
+      "Node.js >=20"
+    ],
+    "keywords": [
+      "http",
+      "errors",
+      "http-errors",
+      "problem-details",
+      "rfc9457",
+      "express",
+      "fastify",
+      "nestjs",
+      "hono",
+      "nextjs",
+      "koa",
+      "hapi",
+      "h3",
+      "elysia",
+      "sveltekit",
+      "aws-lambda",
+      "openapi",
+      "error-handler",
+      "fetch",
+      "axios",
+      "client",
+      "typescript",
+      "api",
+      "node",
+      "validation",
+      "standard-schema",
+      "zod",
+      "prisma"
+    ],
+    "repository": "https://github.com/hector-ae21/http-response-client"
+  },
+  "sharedgraph": {
+    "name": "sharedgraph",
+    "description": "Build code graphs once, share them through Git and query them from your coding agent",
+    "license": "Apache-2.0",
+    "requires": [
+      "Node.js >=24"
+    ],
+    "keywords": [
+      "code-graph",
+      "call-graph",
+      "coding-agent",
+      "claude-code",
+      "git"
+    ],
+    "repository": "https://github.com/hector-ae21/ai_sharedgraph"
+  }
+}

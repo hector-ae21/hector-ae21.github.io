@@ -7,12 +7,6 @@ export const syllabus: readonly SyllabusEntry[] = [
   { id: "masters", unit: "studied", confirmed: true },
   { id: "iso27001", unit: "studied", confirmed: true },
   { id: "ismsForum", unit: "studied", confirmed: true },
-  {
-    id: "article",
-    unit: "researched",
-    confirmed: true,
-    links: [{ label: "doi.org/10.3390/s26051656", url: "https://doi.org/10.3390/s26051656" }],
-  },
   { id: "citican", unit: "researched", confirmed: true },
   { id: "phd", unit: "researched", confirmed: true },
   {

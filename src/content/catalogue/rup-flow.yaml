@@ -23,7 +23,6 @@ install:
       - npx skills add hector-ae21/ai_rup-flow
 command: npx skills add hector-ae21/ai_rup-flow
 listings:
-  githubReleases: https://github.com/hector-ae21/ai_rup-flow/releases
   claudePlugin: https://github.com/hector-ae21/ai_rup-flow
   agensi: https://www.agensi.io/skills/rup-flow-rup-documentation-from-requirements
 code: https://github.com/hector-ae21/ai_rup-flow

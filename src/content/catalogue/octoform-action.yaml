@@ -17,7 +17,6 @@ install:
     commands:
       - "uses: hector-ae21/octoform-action@v1"
 listings:
-  githubReleases: https://github.com/hector-ae21/octoform-action/releases
   githubMarketplace: https://github.com/marketplace/actions/octoform-policy-check
 code: https://github.com/hector-ae21/octoform-action
 docs:

@@ -1,5 +1,5 @@
 ---
-import { contacts } from "../data/contacts";
+import { contacts } from "../data/profile";
 import { routes } from "../data/routes";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
@@ -46,7 +46,7 @@ const profiles = contacts.filter((contact) => contact.id === "github" || contact
         {
           profiles.map((profile) => (
             <a class="button" href={profile.url} rel="me">
-              <Icon name={profile.id === "github" ? "github" : "linkedin"} />
+              <Icon name={profile.icon} />
               {profile.name}
             </a>
           ))
@@ -63,10 +63,7 @@ const profiles = contacts.filter((contact) => contact.id === "github" || contact
     isolation: isolate;
     margin-top: -64px;
     padding-top: 64px;
-    background: linear-gradient(
-      color-mix(in srgb, var(--accent) 7%, var(--page)),
-      var(--page) 85%
-    );
+    background: linear-gradient(color-mix(in srgb, var(--accent) 7%, transparent), transparent 85%);
   }
 
   .columns {

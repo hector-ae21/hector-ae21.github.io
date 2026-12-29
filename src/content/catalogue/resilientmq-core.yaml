@@ -10,16 +10,10 @@ sentence:
 role: author
 version:
   npm: "@resilientmq/core"
-license: MIT
-requires:
-  - Node.js >=18
 install:
   - via: npm
     commands:
       - npm install @resilientmq/core
-listings:
-  npm: https://www.npmjs.com/package/@resilientmq/core
-  githubReleases: https://github.com/resilientmq/core/releases
 code: https://github.com/resilientmq/core
 docs:
   - label: getStarted

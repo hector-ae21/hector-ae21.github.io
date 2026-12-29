@@ -18,7 +18,7 @@ export const en: Dictionary = {
           "Open-source libraries, command-line tools and agent skills by Hector Arrechea, with their documentation and install commands.",
       },
       packages: {
-        title: "Packages · Hector Arrechea",
+        title: "Catalogue · Hector Arrechea",
         description:
           "Every package and skill Hector Arrechea has published or helps maintain: version, license, install commands, documentation and where to find each one.",
       },
@@ -38,13 +38,13 @@ export const en: Dictionary = {
   header: {
     skipToContent: "Skip to content",
     navigation: "Sections",
-    language: "Language",
+    languageName: "English",
     darkTheme: "Dark theme",
     menu: "Menu",
   },
   nav: {
     projects: "Projects",
-    packages: "Packages",
+    packages: "Catalogue",
     security: "Security",
     about: "About",
     contact: "Contact",
@@ -140,9 +140,9 @@ export const en: Dictionary = {
     copyFailed: "Not copied",
   },
   packages: {
-    title: "Packages",
+    title: "Catalogue",
     intro: "The packages and skills I build or help build, and where to get each one.",
-    all: "All packages",
+    all: "Full catalogue",
     details: "Details",
     whereTitle: "Where to find it",
     whereIntro: "The platforms things are published on. Choose one to see what is there.",
@@ -169,7 +169,7 @@ export const en: Dictionary = {
     related: "Related",
     previous: "Previous",
     next: "Next",
-    pager: "More packages",
+    pager: "More from the catalogue",
     pageDescription: "Install commands, version, license and documentation.",
     pluginsTitle: "Moodle plugins",
     pluginsIntro: "Plugins we build at Didactika that have a release and documentation.",
@@ -179,7 +179,7 @@ export const en: Dictionary = {
     allSites: "All documentation sites ({n})",
     portalName: "Didactika Docs",
     portalSentence: "Moodle plugins, npm packages and services, by version.",
-    search: "Search packages",
+    search: "Search the catalogue",
     searchPlaceholder: "Name, topic or platform",
     clearSearch: "Clear the search",
     filters: "Filters",
@@ -269,6 +269,11 @@ export const en: Dictionary = {
     research: "Research",
     studies: "Studies",
     organizations: "Organizations",
+    publication: "Article in {journal}, {year}",
+    article: "Article",
+    publications: {
+      "10.3390/s26051656": "Co-authored article in Sensors, 2026",
+    },
   },
   entries: {
     degree: {
@@ -278,11 +283,6 @@ export const en: Dictionary = {
     masters: { title: "Master's in Cybersecurity", detail: "UNIR" },
     iso27001: { title: "ISO 27001 auditor", detail: "Information security management" },
     ismsForum: { title: "Cybersecurity specialist", detail: "ISMS Forum" },
-    article: {
-      title:
-        "Development of a Machine Learning-Based Predictive Model and Clinically Oriented Web Application for 30-Day Mortality Following Cardiac Surgery",
-      detail: "Co-authored article in Sensors, 2026",
-    },
     phd: {
       title: "PhD, just started",
       detail:

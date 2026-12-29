@@ -1,12 +1,12 @@
 {
-  "@hector21/octoform": { "version": "1.3.2", "updated": "2026-12-28T08:42:37Z" },
-  "@hector21/kitsuform": { "version": "1.1.2", "updated": "2026-12-28T09:08:50Z" },
-  "@resilientmq/core": { "version": "3.0.5", "updated": "2026-12-28T18:42:03Z" },
-  "http-response-client": { "version": "3.1.0", "updated": "2026-12-28T18:14:27Z" },
+  "@hector21/octoform": { "version": "1.6.0", "updated": "2026-12-29T20:27:14Z" },
+  "@hector21/kitsuform": { "version": "1.3.0", "updated": "2026-12-29T20:16:26Z" },
+  "@resilientmq/core": { "version": "3.1.1", "updated": "2026-12-29T17:44:38Z" },
+  "http-response-client": { "version": "3.1.1", "updated": "2026-12-29T15:14:39Z" },
   "@didactika/prisma-autoread": { "version": "1.3.4", "updated": "2026-12-28T09:38:56Z" },
-  "@didactika/prisma-entity": { "version": "3.2.0", "updated": "2026-12-28T18:24:40Z" },
+  "@didactika/prisma-entity": { "version": "3.3.0", "updated": "2026-12-29T04:07:24Z" },
   "@didactika/moodle-client": { "version": "2.1.0", "updated": "2026-08-11T01:15:52Z" },
-  "@resilientmq/mongoose-connector": { "version": "3.1.1", "updated": "2026-12-28T18:38:17Z" },
+  "@resilientmq/mongoose-connector": { "version": "3.1.2", "updated": "2026-12-29T03:09:51Z" },
   "@resilientmq/prisma-connector": { "version": "0.1.5", "updated": "2026-12-28T18:39:40Z" },
-  "sharedgraph": { "version": "1.0.1", "updated": "2026-12-28T09:54:54Z" }
+  "sharedgraph": { "version": "1.3.0", "updated": "2026-12-29T17:47:22Z" }
 }

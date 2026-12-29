@@ -10,16 +10,10 @@ sentence:
 role: author
 version:
   npm: "@hector21/octoform"
-license: MIT
-requires:
-  - Node.js >=22
 install:
   - via: npm
     commands:
       - npm install --global @hector21/octoform
-listings:
-  npm: https://www.npmjs.com/package/@hector21/octoform
-  githubReleases: https://github.com/hector-ae21/octoform/releases
 code: https://github.com/hector-ae21/octoform
 site:
   en: https://hector-ae21.github.io/octoform-docs/

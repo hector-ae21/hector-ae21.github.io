@@ -1,5 +1,5 @@
 ---
-import { contacts } from "../data/contacts";
+import { contacts } from "../data/profile";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
 import Icon from "./Icon.astro";
@@ -10,7 +10,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const { contact } = dictionaries[lang];
-const url = (id: "github" | "linkedin") => contacts.find((item) => item.id === id)!.url;
+/** LinkedIn first, as the main way to get in touch. */
+const ordered = [...contacts].sort(
+  (a, b) => Number(b.id === "linkedin") - Number(a.id === "linkedin"),
+);
 ---
 
 <section class="wrap section" id="contact" aria-labelledby="contact-title">
@@ -21,14 +24,14 @@ const url = (id: "github" | "linkedin") => contacts.find((item) => item.id === i
       <p class="muted">{contact.text}</p>
     </div>
     <div class="actions">
-      <a class="button primary" href={url("linkedin")} rel="me">
-        <Icon name="linkedin" />
-        LinkedIn
-      </a>
-      <a class="button" href={url("github")} rel="me">
-        <Icon name="github" />
-        GitHub
-      </a>
+      {
+        ordered.map((item) => (
+          <a class:list={["button", { primary: item.id === "linkedin" }]} href={item.url} rel="me">
+            <Icon name={item.icon} />
+            {item.name}
+          </a>
+        ))
+      }
     </div>
   </div>
 </section>
@@ -53,6 +56,7 @@ const url = (id: "github" | "linkedin") => contacts.find((item) => item.id === i
     display: flex;
     flex-wrap: wrap;
     gap: 0.625rem;
+    max-width: 27rem;
   }
 
   @media (max-width: 47.49rem) {

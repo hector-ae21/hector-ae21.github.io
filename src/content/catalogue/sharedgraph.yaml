@@ -8,7 +8,6 @@ sentence:
 role: author
 version:
   npm: sharedgraph
-license: Apache-2.0
 requires:
   - Node.js >=24
   - Git >=2.38
@@ -21,8 +20,6 @@ install:
     commands:
       - /plugin install sharedgraph --marketplace hector-ae21/ai_sharedgraph
 listings:
-  npm: https://www.npmjs.com/package/sharedgraph
-  githubReleases: https://github.com/hector-ae21/ai_sharedgraph/releases
   claudePlugin: https://github.com/hector-ae21/ai_sharedgraph
 code: https://github.com/hector-ae21/ai_sharedgraph
 site:

@@ -38,7 +38,7 @@ After changing a headline or the name, build, run `npm run og -- --all` and buil
 | --- | --- |
 | Every visible sentence | `src/i18n/en.ts` and `src/i18n/es.ts` |
 | Pages and their address in each language | `src/data/routes.ts` |
-| Projects, skills, organizations, contact links | `src/data/` |
+| Projects, skills, organizations | `src/data/` |
 | Packages, skills and Moodle plugins of the catalogue, one file each | `src/content/catalogue/` |
 | Kinds and topics of the catalogue, with their names and addresses | `src/data/vocabulary.ts` |
 | Places a package can be published on | `src/data/platforms.ts` |
@@ -47,6 +47,9 @@ After changing a headline or the name, build, run `npm run og -- --all` and buil
 | The run shown in the hero window | `src/data/terminal.ts` |
 | Colors of both themes | `src/data/palette.ts` |
 | Study, research and teaching, and whether each entry is confirmed | `src/data/syllabus.ts` |
+| Contacts published when the GitHub profile cannot be read | `src/data/contacts.ts` |
+| Last known publications, used when ORCID cannot be reached | `src/data/publications.json` |
+| Last known npm package metadata | `src/data/packages.json` |
 | Last known npm versions and dates, used when the registry cannot be reached | `src/data/versions.json` |
 | Last known GitHub releases, for what is not on npm | `src/data/releases.json` |
 | GitHub repositories the site is allowed to link to | `tests/public-repositories.json` |
@@ -55,6 +58,23 @@ A skill with `published: false` is not rendered, and a repository marked `availa
 not linked. A new project needs its id in `src/types/content.ts`, an entry in `src/data/projects.ts`
 and a sentence in both languages; its card follows from the data. `featured` puts it on the home
 page and `visual` gives it a large card with a drawing.
+
+## What fills itself in
+
+Every build reads, and checks before using:
+
+| What | From |
+| --- | --- |
+| Contact links | The profile repository's `content.json` and the social accounts of the GitHub user |
+| Paragraphs of the about page | `about.points` and `about.pointsEs` of the same file, when both have the same length; otherwise `src/i18n` |
+| Publications | The public ORCID record |
+| Packages of the catalogue without a file | The npm packages of the maintainer, except deprecated and ignored ones (`src/build/packages.ts`) |
+| License, requirements and npm listing of a package | Its npm metadata |
+| Releases listing of an item with `code` | Its GitHub repository, once it has a release |
+
+A source that cannot be read leaves the committed snapshot in place; `REGISTRY_OFFLINE=1` builds from
+the snapshots alone. A package without a file links its repository only when that is listed in
+`tests/public-repositories.json`.
 
 ## Add a project
 
@@ -74,13 +94,13 @@ sentence:
 role: author                  # author, leadContributor, contributor or cofounder
 version:
   npm: "@scope/my-tool"       # or release: owner/repository, or fixed: 1.0.0 (with an optional date)
-license: MIT                  # SPDX identifier, or null when proprietary
-requires: [Node.js >=24]
+license: MIT                  # SPDX identifier, or null when proprietary; read from npm if left out
+requires: [Node.js >=24]      # read from npm if left out
 install:
   - via: npm
     commands: [npm install --global @scope/my-tool]
 listings:                     # npm, githubReleases, githubMarketplace, claudePlugin, agensi
-  npm: https://www.npmjs.com/package/@scope/my-tool
+  githubMarketplace: https://github.com/marketplace/actions/my-tool  # npm and releases are derived
 code: https://github.com/owner/my-tool
 docs:                         # url: one address, or { en: ..., es: ... }
   - label: getStarted

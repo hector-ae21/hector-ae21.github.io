@@ -1,5 +1,5 @@
 ---
-import { contacts } from "../data/contacts";
+import { contacts } from "../data/profile";
 import { routes } from "../data/routes";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
@@ -20,7 +20,9 @@ interface Props {
 const { lang, page, address } = Astro.props;
 const exact = address[lang] === routes[page][lang];
 const text = dictionaries[lang];
-const github = contacts.find((contact) => contact.id === "github")!;
+/** Profiles with a button of their own in the header; the menu and the footer list every one. */
+const HEADER = ["github", "linkedin", "orcid"];
+const profiles = contacts.filter((contact) => HEADER.includes(contact.id));
 const items = (["projects", "packages", "security", "about"] as const).map((id) => ({
   id,
   href: routes[id][lang],
@@ -49,9 +51,13 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
       </ul>
     </nav>
     <div class="end">
-      <a class="icon-button wide" href={github.url} aria-label={github.name}>
-        <Icon name="github" size={17} />
-      </a>
+      {
+        profiles.map((profile) => (
+          <a class="icon-button profile wide" href={profile.url} rel="me" aria-label={profile.name}>
+            <Icon name={profile.icon} size={17} />
+          </a>
+        ))
+      }
       <span class="wide"><LanguageSwitch lang={lang} address={address} /></span>
       <ThemeButton lang={lang} />
       <a class="contact wide" href="#contact">{text.nav.contact}</a>
@@ -76,10 +82,18 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
             </ul>
           </nav>
           <div class="panel-foot">
-            <a class="text-link" href={github.url}>
-              <Icon name="github" />
-              {github.name}
-            </a>
+            <ul class="profiles">
+              {
+                contacts.map((contact) => (
+                  <li>
+                    <a class="text-link" href={contact.url} rel="me">
+                      <Icon name={contact.icon} />
+                      {contact.name}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
             <LanguageSwitch lang={lang} address={address} />
           </div>
         </div>
@@ -198,6 +212,11 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
     display: inline-grid;
   }
 
+  .profile {
+    width: 2rem;
+    height: 2rem;
+  }
+
   .contact {
     margin-left: 0.25rem;
     padding: 0.3125rem 0.875rem;
@@ -243,30 +262,78 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
     box-shadow: 0 16px 40px rgb(0 0 0 / 0.25);
   }
 
-  .panel li {
+  .panel nav li {
     border-bottom: 1px solid var(--border);
   }
 
-  .panel li a {
+  .panel nav li a {
     display: block;
     padding: 0.75rem 0;
   }
 
-  .panel li a[aria-current] {
+  .panel nav li a[aria-current] {
     color: var(--accent);
   }
 
   .panel-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
     padding-top: 1rem;
   }
 
-  @media (max-width: 58rem) {
-    .contact,
-    .end > a.icon-button {
+  .profiles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-self: stretch;
+    gap: 0.625rem;
+  }
+
+  .profiles a {
+    min-height: 1.75rem;
+  }
+
+  .panel-foot > :global(.language) {
+    margin-left: -0.625rem;
+  }
+
+  /** Too narrow for two equal sides: the sections take what the ends leave. */
+  @media (max-width: 75rem) {
+    .bar {
+      grid-template-columns: auto 1fr auto;
+    }
+
+    nav.wide {
+      justify-self: center;
+    }
+  }
+
+  @media (min-width: 51.25rem) and (max-width: 75rem) {
+    .end :global(.language-name) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    nav.wide ul {
+      gap: 0;
+    }
+
+    nav.wide a {
+      padding-inline: 0.625rem;
+    }
+  }
+
+  @media (max-width: 64rem) {
+    .contact {
       display: none;
+    }
+
+    .end {
+      gap: 0.125rem;
     }
   }
 
