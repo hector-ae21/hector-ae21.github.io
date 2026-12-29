@@ -1,18 +1,19 @@
 import type { APIRoute } from "astro";
-import { locales, pages, routes } from "../data/routes";
+import { addresses } from "../data/packages";
+import { locales } from "../data/routes";
 
 export const GET: APIRoute = ({ site }) => {
   const absolute = (path: string): string => new URL(path, site).href;
-  const urls = pages
-    .flatMap((page) =>
+  const urls = addresses()
+    .flatMap((address) =>
       locales.map((lang) => {
         const alternates = locales
           .map(
             (locale) =>
-              `<xhtml:link rel="alternate" hreflang="${locale}" href="${absolute(routes[page][locale])}"/>`,
+              `<xhtml:link rel="alternate" hreflang="${locale}" href="${absolute(address[locale])}"/>`,
           )
           .join("");
-        return `  <url><loc>${absolute(routes[page][lang])}</loc>${alternates}</url>`;
+        return `  <url><loc>${absolute(address[lang])}</loc>${alternates}</url>`;
       }),
     )
     .join("\n");

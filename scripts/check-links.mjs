@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { SITE_URL as SITE } from "../src/data/site.ts";
 
-const SITE = "https://hector-ae21.github.io";
 const GONE = new Set([404, 410]);
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));

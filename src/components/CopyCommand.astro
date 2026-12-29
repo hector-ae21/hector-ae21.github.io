@@ -7,13 +7,15 @@ interface Props {
   lang: Locale;
   command: string;
   project: string;
+  /** Shows the whole command on several lines instead of cutting it. */
+  multiline?: boolean;
 }
 
-const { lang, command, project } = Astro.props;
+const { lang, command, project, multiline = false } = Astro.props;
 const text = dictionaries[lang].projects;
 ---
 
-<div class="command">
+<div class:list={["command", { multiline }]}>
   <code title={command}>{command}</code>
   <button
     type="button"
@@ -48,6 +50,12 @@ const text = dictionaries[lang].projects;
     font-size: 0.75rem;
     white-space: nowrap;
     mask-image: linear-gradient(90deg, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  .command.multiline code {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    mask-image: none;
   }
 
   .command button {

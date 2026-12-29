@@ -1,22 +1,22 @@
 ---
-import { locales, routes } from "../data/routes";
+import { locales } from "../data/routes";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
-import type { PageId } from "../types/routes";
 
 interface Props {
   lang: Locale;
-  page: PageId;
+  /** Address of the current page in every language. */
+  address: Record<Locale, string>;
 }
 
-const { lang, page } = Astro.props;
+const { lang, address } = Astro.props;
 ---
 
 <span class="languages" role="group" aria-label={dictionaries[lang].header.language}>
   {
     locales.map((locale) => (
       <a
-        href={routes[page][locale]}
+        href={address[locale]}
         lang={locale}
         hreflang={locale}
         data-language={locale}

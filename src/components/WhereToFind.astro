@@ -1,0 +1,181 @@
+---
+import { packagePath, packages } from "../data/packages";
+import { platforms } from "../data/platforms";
+import { dictionaries } from "../i18n";
+import type { Locale } from "../types/content";
+import type { PlatformId } from "../types/package";
+import Icon from "./Icon.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const text = dictionaries[lang].packages;
+const columns = (Object.keys(platforms) as PlatformId[]).filter((platform) =>
+  packages.some((item) => item.listings[platform]),
+);
+---
+
+<div class="card matrix">
+  <table aria-labelledby="where-title">
+    <thead>
+      <tr>
+        <th scope="col">{text.packageColumn}</th>
+        {columns.map((platform) => <th scope="col">{platforms[platform]}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {
+        packages.map((item) => (
+          <tr>
+            <th scope="row">
+              <a class="text-link mono" href={packagePath(item.id, lang)}>
+                {item.name}
+              </a>
+            </th>
+            {columns.map((platform) => (
+              <td>
+                {item.listings[platform] ? (
+                  <a
+                    class="yes"
+                    href={item.listings[platform]}
+                    aria-label={`${item.name} ${text.on} ${platforms[platform]}`}
+                  >
+                    <Icon name="check" size={16} />
+                  </a>
+                ) : (
+                  <Fragment>
+                    <span class="muted" aria-hidden="true">
+                      -
+                    </span>
+                    <span class="visually-hidden">{text.notPublished}</span>
+                  </Fragment>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<ul class="compact">
+  {
+    packages.map((item) => (
+      <li class="card">
+        <a class="name mono" href={packagePath(item.id, lang)}>
+          {item.name}
+        </a>
+        <ul>
+          {columns.map(
+            (platform) =>
+              item.listings[platform] && (
+                <li>
+                  <a class="text-link" href={item.listings[platform]}>
+                    {platforms[platform]}
+                    <span class="visually-hidden"> {item.name}</span>
+                  </a>
+                </li>
+              ),
+          )}
+        </ul>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .matrix {
+    padding: 0.25rem 1.25rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+
+  th,
+  td {
+    padding: 0.5rem 0.25rem;
+    text-align: center;
+  }
+
+  thead th {
+    padding-block: 0.875rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  tr > :first-child {
+    text-align: left;
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--border);
+  }
+
+  th[scope="row"] {
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+
+  th[scope="row"] a {
+    color: var(--text);
+  }
+
+  th[scope="row"] a:hover {
+    color: var(--accent);
+  }
+
+  .yes {
+    display: inline-grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid var(--border-hover);
+    border-radius: 50%;
+    color: var(--accent);
+    transition: background-color 200ms;
+  }
+
+  .yes:hover {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .compact {
+    display: none;
+  }
+
+  .compact > li {
+    padding: 0.875rem 1rem;
+  }
+
+  .name {
+    overflow-wrap: anywhere;
+  }
+
+  .compact ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1rem;
+  }
+
+  .compact .text-link {
+    min-height: 1.75rem;
+  }
+
+  @media (max-width: 55.99rem) {
+    .matrix {
+      display: none;
+    }
+
+    .compact {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+      gap: 0.75rem;
+    }
+  }
+</style>

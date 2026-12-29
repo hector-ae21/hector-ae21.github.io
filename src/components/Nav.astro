@@ -11,16 +11,20 @@ import ThemeButton from "./ThemeButton.astro";
 
 interface Props {
   lang: Locale;
+  /** Section the current page belongs to. */
   page: PageId;
+  /** Address of the current page in every language. */
+  address: Record<Locale, string>;
 }
 
-const { lang, page } = Astro.props;
+const { lang, page, address } = Astro.props;
+const exact = address[lang] === routes[page][lang];
 const text = dictionaries[lang];
 const github = contacts.find((contact) => contact.id === "github")!;
-const items = (["projects", "security", "about"] as const).map((id) => ({
+const items = (["projects", "packages", "security", "about"] as const).map((id) => ({
   id,
   href: routes[id][lang],
-  current: id === page ? ("page" as const) : undefined,
+  current: id === page ? (exact ? ("page" as const) : ("true" as const)) : undefined,
 }));
 ---
 
@@ -48,7 +52,7 @@ const items = (["projects", "security", "about"] as const).map((id) => ({
       <a class="icon-button wide" href={github.url} aria-label={github.name}>
         <Icon name="github" size={17} />
       </a>
-      <span class="wide"><LanguageSwitch lang={lang} page={page} /></span>
+      <span class="wide"><LanguageSwitch lang={lang} address={address} /></span>
       <ThemeButton lang={lang} />
       <a class="contact wide" href="#contact">{text.nav.contact}</a>
       <details class="menu" data-menu>
@@ -76,7 +80,7 @@ const items = (["projects", "security", "about"] as const).map((id) => ({
               <Icon name="github" />
               {github.name}
             </a>
-            <LanguageSwitch lang={lang} page={page} />
+            <LanguageSwitch lang={lang} address={address} />
           </div>
         </div>
       </details>
