@@ -1,0 +1,90 @@
+---
+import { listingPath } from "../catalogue/state";
+import { platforms } from "../data/platforms";
+import { routes } from "../data/routes";
+import { kinds, topics } from "../data/vocabulary";
+import { dictionaries } from "../i18n";
+import type { Facet, FacetCounts, Listing } from "../types/catalogue";
+import type { Locale } from "../types/content";
+
+interface Props {
+  lang: Locale;
+  listing: Listing;
+  /** Values of each filter that some item has, and only for filters worth drawing. */
+  offered: Partial<Record<Facet, readonly string[]>>;
+  counts: FacetCounts;
+}
+
+const { lang, listing, offered, counts } = Astro.props;
+const copy = dictionaries[lang].packages;
+const base = routes.packages[lang];
+
+const label = (facet: Facet, value: string): string =>
+  facet === "kind"
+    ? kinds[value as keyof typeof kinds].label[lang]
+    : facet === "topic"
+      ? topics[value as keyof typeof topics].label[lang]
+      : platforms[value as keyof typeof platforms];
+
+/** Kinds and topics have a static page of their own; platforms are filtered in the browser. */
+const address = (facet: Facet, value: string): string =>
+  facet === "platform"
+    ? `${base}?platform=${value}`
+    : listingPath(lang, { [facet]: value, page: 1 });
+
+const facets = (Object.keys(offered) as Facet[]).map((facet) => ({
+  facet,
+  options: offered[facet]!.map((value) => {
+    const selected = facet !== "platform" && listing[facet] === value;
+    const count = counts[facet][value] ?? 0;
+    return {
+      value,
+      selected,
+      count,
+      label: label(facet, value),
+      href: selected ? base : address(facet, value),
+    };
+  }),
+}));
+---
+
+{
+  facets.map(({ facet, options }) => (
+    <div class="facet" data-facet-group={facet}>
+      <p class="facet-name mono muted" id={`facet-${facet}`}>
+        {copy.filterNames[facet]}
+      </p>
+      {options.length > 20 && (
+        <input
+          class="facet-find"
+          type="search"
+          aria-label={`${copy.findValue}: ${copy.filterNames[facet]}`}
+          placeholder={copy.findValue}
+        />
+      )}
+      <ul aria-labelledby={`facet-${facet}`}>
+        {options.map((option) => (
+          <li>
+            <a
+              href={option.selected || option.count > 0 ? option.href : undefined}
+              data-href={option.href}
+              data-facet={facet}
+              data-value={option.value}
+              aria-current={option.selected ? "true" : undefined}
+              aria-disabled={!option.selected && option.count === 0 ? "true" : undefined}
+            >
+              <span class="box" aria-hidden="true" />
+              <span class="value">{option.label}</span>
+              <span class="count mono">{option.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {options.length > 8 && (
+        <button type="button" class="facet-more" aria-expanded="false">
+          {copy.showAll}
+        </button>
+      )}
+    </div>
+  ))
+}

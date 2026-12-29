@@ -1,0 +1,19 @@
+name:
+  en: Bibliographic identifiers
+  es: Identificadores bibliográficos
+kind: moodle-plugin
+topics:
+  - resources
+component: smarturlmeta_identifier
+sentence:
+  en: Adds an ISBN field type to Smart URL.
+  es: Añade a Smart URL un tipo de campo ISBN.
+version:
+  release: didactika/moodle-smarturlmeta_identifier
+listings:
+  githubReleases: https://github.com/didactika/moodle-smarturlmeta_identifier/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/smarturlmeta-identifier/
+      es: https://docs.didactika.org/es/plugins/smarturlmeta-identifier/

@@ -1,0 +1,57 @@
+name: sharedgraph
+kind: skill
+topics:
+  - code
+sentence:
+  en: Builds a code graph of a project once and shares it through Git, so every computer and agent can query it.
+  es: Construye una vez el grafo de código de un proyecto y lo comparte por Git, para que cualquier equipo o agente lo consulte.
+role: author
+version:
+  npm: sharedgraph
+license: Apache-2.0
+requires:
+  - Node.js >=24
+  - Git >=2.38
+install:
+  - via: npm
+    commands:
+      - npm install --global sharedgraph
+      - sharedgraph setup
+  - via: Claude Code
+    commands:
+      - /plugin install sharedgraph --marketplace hector-ae21/ai_sharedgraph
+listings:
+  npm: https://www.npmjs.com/package/sharedgraph
+  githubReleases: https://github.com/hector-ae21/ai_sharedgraph/releases
+  claudePlugin: https://github.com/hector-ae21/ai_sharedgraph
+code: https://github.com/hector-ae21/ai_sharedgraph
+site:
+  en: https://hector-ae21.github.io/ai_sharedgraph-docs/
+  es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/
+docs:
+  - label: getStarted
+    url:
+      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/getting-started/installation/
+      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/getting-started/installation/
+  - label: firstUse
+    url:
+      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/getting-started/quick-start/
+      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/getting-started/quick-start/
+  - label: codingAgents
+    url:
+      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/guides/coding-agents/
+      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/guides/coding-agents/
+  - label: reference
+    url:
+      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/reference/commands/
+      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/reference/commands/
+  - label: architecture
+    url:
+      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/architecture/
+      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/architecture/
+  - label: changelog
+    url:
+      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/project/changelog/
+      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/project/changelog/
+related:
+  - rup-flow

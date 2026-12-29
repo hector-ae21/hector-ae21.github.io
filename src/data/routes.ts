@@ -16,3 +16,7 @@ export const locales = Object.keys(routes.home) as Locale[];
 
 /** Path of the Open Graph image of a page. */
 export const ogImage = (page: PageId, lang: Locale): string => `/og-${page}-${lang}.png`;
+
+/** Address of the page of an item of the catalogue. */
+export const packagePath = (slug: string, lang: Locale): string =>
+  `${routes.packages[lang]}${slug}/`;

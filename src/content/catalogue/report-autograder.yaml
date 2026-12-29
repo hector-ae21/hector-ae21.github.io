@@ -1,0 +1,19 @@
+name:
+  en: Autograder report
+  es: Informe del autocalificador
+kind: moodle-plugin
+topics:
+  - assessment
+component: report_autograder
+sentence:
+  en: Shows what Autograder decided for every student.
+  es: Muestra lo que Autograder decidió para cada estudiante.
+version:
+  release: didactika/moodle-report_autograder
+listings:
+  githubReleases: https://github.com/didactika/moodle-report_autograder/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/report-autograder/
+      es: https://docs.didactika.org/es/plugins/report-autograder/

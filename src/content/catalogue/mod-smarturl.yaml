@@ -1,0 +1,19 @@
+name:
+  en: Smart URL
+  es: Smart URL
+kind: moodle-plugin
+topics:
+  - resources
+component: mod_smarturl
+sentence:
+  en: A URL activity that shows the resource inside Moodle and describes it.
+  es: Una actividad de URL que muestra el recurso dentro de Moodle y lo describe.
+version:
+  release: didactika/moodle-mod_smarturl
+listings:
+  githubReleases: https://github.com/didactika/moodle-mod_smarturl/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/mod-smarturl/
+      es: https://docs.didactika.org/es/plugins/mod-smarturl/

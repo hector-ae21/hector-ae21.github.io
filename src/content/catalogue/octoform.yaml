@@ -1,0 +1,50 @@
+name: Octoform
+kind: cli
+topics:
+  - governance
+featured: 1
+visual: plan
+sentence:
+  en: Describe your GitHub organizations and repositories in one YAML file, review the plan, and apply only what you approve.
+  es: Describes tus organizaciones y repositorios de GitHub en un fichero YAML, revisas el plan y aplicas solo lo que apruebas.
+role: author
+version:
+  npm: "@hector21/octoform"
+license: MIT
+requires:
+  - Node.js >=22
+install:
+  - via: npm
+    commands:
+      - npm install --global @hector21/octoform
+listings:
+  npm: https://www.npmjs.com/package/@hector21/octoform
+  githubReleases: https://github.com/hector-ae21/octoform/releases
+code: https://github.com/hector-ae21/octoform
+site:
+  en: https://hector-ae21.github.io/octoform-docs/
+  es: https://hector-ae21.github.io/octoform-docs/latest/es/
+docs:
+  - label: getStarted
+    url:
+      en: https://hector-ae21.github.io/octoform-docs/latest/getting-started/
+      es: https://hector-ae21.github.io/octoform-docs/latest/es/getting-started/
+  - label: guides
+    url:
+      en: https://hector-ae21.github.io/octoform-docs/latest/guides/
+      es: https://hector-ae21.github.io/octoform-docs/latest/es/guides/
+  - label: reference
+    url:
+      en: https://hector-ae21.github.io/octoform-docs/latest/reference/
+      es: https://hector-ae21.github.io/octoform-docs/latest/es/reference/
+  - label: architecture
+    url:
+      en: https://hector-ae21.github.io/octoform-docs/latest/architecture/
+      es: https://hector-ae21.github.io/octoform-docs/latest/es/architecture/
+  - label: changelog
+    url:
+      en: https://hector-ae21.github.io/octoform-docs/latest/releases/changelog/
+      es: https://hector-ae21.github.io/octoform-docs/latest/es/releases/changelog/
+related:
+  - octoform-action
+  - kitsuform

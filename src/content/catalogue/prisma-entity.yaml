@@ -1,0 +1,47 @@
+name: "@didactika/prisma-entity"
+kind: library
+topics:
+  - data
+sentence:
+  en: Active Record entities, a query builder and batch operations on top of Prisma.
+  es: Entidades Active Record, un constructor de consultas y operaciones por lotes sobre Prisma.
+role: contributor
+version:
+  npm: "@didactika/prisma-entity"
+license: MIT
+requires:
+  - Node.js >=18.18
+  - "@prisma/client >=6.0.0 <7.0.0"
+install:
+  - via: npm
+    commands:
+      - npm install @didactika/prisma-entity @prisma/client@6
+listings:
+  npm: https://www.npmjs.com/package/@didactika/prisma-entity
+  githubReleases: https://github.com/didactika/prisma-entity/releases
+code: https://github.com/didactika/prisma-entity
+docs:
+  - label: getStarted
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-entity/getting-started/installation/
+      es: https://docs.didactika.org/es/packages/prisma-entity/getting-started/installation/
+  - label: firstUse
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-entity/getting-started/first-use/
+      es: https://docs.didactika.org/es/packages/prisma-entity/getting-started/first-use/
+  - label: troubleshooting
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-entity/guides/troubleshooting/
+      es: https://docs.didactika.org/es/packages/prisma-entity/guides/troubleshooting/
+  - label: reference
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-entity/reference/api/
+      es: https://docs.didactika.org/es/packages/prisma-entity/reference/api/
+  - label: architecture
+    url:
+      en: https://docs.didactika.org/en/packages/prisma-entity/technical/
+      es: https://docs.didactika.org/es/packages/prisma-entity/technical/
+  - label: changelog
+    url: https://github.com/didactika/prisma-entity/blob/HEAD/CHANGELOG.md
+related:
+  - prisma-autoread

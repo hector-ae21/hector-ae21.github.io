@@ -1,0 +1,45 @@
+name: Kitsuform
+kind: cli
+topics:
+  - governance
+sentence:
+  en: "The same idea for GitLab: it shows where your groups and projects differ from a YAML file and applies what you reviewed."
+  es: "La misma idea para GitLab: enseña en qué difieren tus grupos y proyectos de un fichero YAML y aplica lo que has revisado."
+role: author
+version:
+  npm: "@hector21/kitsuform"
+license: MIT
+requires:
+  - Node.js >=24
+install:
+  - via: npm
+    commands:
+      - npm install --global @hector21/kitsuform
+listings:
+  npm: https://www.npmjs.com/package/@hector21/kitsuform
+  githubReleases: https://github.com/hector-ae21/kitsuform/releases
+code: https://github.com/hector-ae21/kitsuform
+site:
+  en: https://hector-ae21.github.io/kitsuform-docs/
+  es: https://hector-ae21.github.io/kitsuform-docs/latest/es/
+docs:
+  - label: getStarted
+    url:
+      en: https://hector-ae21.github.io/kitsuform-docs/latest/getting-started/
+      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/getting-started/
+  - label: guides
+    url:
+      en: https://hector-ae21.github.io/kitsuform-docs/latest/guides/
+      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/guides/
+  - label: reference
+    url:
+      en: https://hector-ae21.github.io/kitsuform-docs/latest/reference/
+      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/reference/
+  - label: architecture
+    url:
+      en: https://hector-ae21.github.io/kitsuform-docs/latest/architecture/
+      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/architecture/
+  - label: changelog
+    url: https://github.com/hector-ae21/kitsuform/blob/HEAD/CHANGELOG.md
+related:
+  - octoform

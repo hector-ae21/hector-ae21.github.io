@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
-import { addresses } from "../data/packages";
 import { locales } from "../data/routes";
+import { sitePages } from "../data/site-pages";
 
 export const GET: APIRoute = ({ site }) => {
   const absolute = (path: string): string => new URL(path, site).href;
-  const urls = addresses()
-    .flatMap((address) =>
+  const urls = sitePages()
+    .flatMap(({ address }) =>
       locales.map((lang) => {
         const alternates = locales
           .map(

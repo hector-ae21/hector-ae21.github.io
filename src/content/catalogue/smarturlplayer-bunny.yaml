@@ -1,0 +1,19 @@
+name:
+  en: Bunny Stream player
+  es: Reproductor de Bunny Stream
+kind: moodle-plugin
+topics:
+  - resources
+component: smarturlplayer_bunny
+sentence:
+  en: Plays Bunny Stream videos in Smart URL.
+  es: Reproduce vídeos de Bunny Stream en Smart URL.
+version:
+  release: didactika/moodle-smarturlplayer_bunny
+listings:
+  githubReleases: https://github.com/didactika/moodle-smarturlplayer_bunny/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/smarturlplayer-bunny/
+      es: https://docs.didactika.org/es/plugins/smarturlplayer-bunny/

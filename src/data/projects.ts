@@ -6,7 +6,7 @@ export const projectGroups: readonly ProjectGroupId[] = ["governance", "events",
 export const projects: readonly Project[] = [
   {
     id: "octoform",
-    featured: true,
+    page: "octoform",
     visual: "plan",
     group: "governance",
     name: "Octoform",
@@ -18,6 +18,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "kitsuform",
+    page: "kitsuform",
     group: "governance",
     name: "Kitsuform",
     role: "author",
@@ -28,6 +29,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "octoformAction",
+    page: "octoform-action",
     partOf: "octoform",
     group: "governance",
     name: "Octoform Action",
@@ -37,7 +39,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "resilientmqCore",
-    featured: true,
+    page: "resilientmq-core",
     visual: "retry",
     group: "events",
     name: "@resilientmq/core",
@@ -48,6 +50,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "mongooseConnector",
+    page: "resilientmq-mongoose-connector",
     bundle: "resilientmqConnectors",
     group: "events",
     name: "@resilientmq/mongoose-connector",
@@ -58,6 +61,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "prismaConnector",
+    page: "resilientmq-prisma-connector",
     bundle: "resilientmqConnectors",
     group: "events",
     name: "@resilientmq/prisma-connector",
@@ -68,6 +72,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "httpResponseClient",
+    page: "http-response-client",
     visual: "error",
     group: "data",
     name: "http-response-client",
@@ -79,6 +84,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "prismaAutoread",
+    page: "prisma-autoread",
     group: "data",
     name: "@didactika/prisma-autoread",
     role: "leadContributor",
@@ -88,6 +94,7 @@ export const projects: readonly Project[] = [
   },
   {
     id: "prismaEntity",
+    page: "prisma-entity",
     group: "data",
     name: "@didactika/prisma-entity",
     role: "contributor",

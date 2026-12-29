@@ -1,0 +1,19 @@
+name:
+  en: Activity overrides
+  es: Excepciones de actividad
+kind: moodle-plugin
+topics:
+  - assessment
+component: local_modoverrides
+sentence:
+  en: Date overrides by user and group for forums and workshops.
+  es: Excepciones de fechas por usuario y grupo en foros y talleres.
+version:
+  release: didactika/moodle-local_modoverrides
+listings:
+  githubReleases: https://github.com/didactika/moodle-local_modoverrides/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/local-modoverrides/
+      es: https://docs.didactika.org/es/plugins/local-modoverrides/

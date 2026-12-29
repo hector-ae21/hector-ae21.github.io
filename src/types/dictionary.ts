@@ -10,7 +10,7 @@ import type {
   SkillId,
   SyllabusEntryId,
 } from "./content";
-import type { DocLabel, PackageGroupId, PluginId } from "./package";
+import type { DocLabel, Facet, Sort } from "./catalogue";
 import type { PageId } from "./routes";
 
 /** Every visible string of one language. A missing key is a type error. */
@@ -76,17 +76,12 @@ export interface Dictionary {
     title: string;
     intro: string;
     all: string;
-    groups: Record<PackageGroupId, string>;
     details: string;
     whereTitle: string;
     whereIntro: string;
-    packageColumn: string;
-    notPublished: string;
-    on: string;
     facts: { version: string; license: string; role: string; requires: string };
     proprietary: string;
     install: string;
-    agensiNote: string;
     documentation: string;
     docLabels: Record<DocLabel, string>;
     related: string;
@@ -96,16 +91,43 @@ export interface Dictionary {
     pageDescription: string;
     pluginsTitle: string;
     pluginsIntro: string;
-    pluginColumn: string;
-    docsColumn: string;
-    releasesColumn: string;
     releases: string;
-    pluginNames: Record<PluginId, string>;
-    pluginSentences: Record<PluginId, string>;
     sitesTitle: string;
     sitesIntro: string;
+    /** `{n}` is the number of sites. */
+    allSites: string;
     portalName: string;
     portalSentence: string;
+    search: string;
+    searchPlaceholder: string;
+    clearSearch: string;
+    filters: string;
+    filterNames: Record<Facet, string>;
+    showAll: string;
+    findValue: string;
+    showResults: string;
+    sort: string;
+    sorts: Record<Sort, string>;
+    view: string;
+    views: { cards: string; list: string };
+    /** `{n}` is the number of results. */
+    results: string;
+    /** `{from}`, `{to}` and `{total}` are positions in the results. */
+    range: string;
+    heading: string;
+    none: string;
+    noneHint: string;
+    closest: string;
+    clearAll: string;
+    remove: string;
+    /** `{n}` is the number of the page. */
+    page: string;
+    browseTopics: string;
+    breadcrumb: string;
+    /** `{topic}` is the name of the topic. */
+    moreIn: string;
+    /** `{n}` is the number of items. */
+    seeAll: string;
   };
   visuals: {
     plan: {

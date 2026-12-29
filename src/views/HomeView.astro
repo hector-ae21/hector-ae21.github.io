@@ -1,11 +1,10 @@
 ---
-import { versions } from "../build/registry";
 import Areas from "../components/Areas.astro";
 import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ProofCard from "../components/ProofCard.astro";
-import { catalog } from "../data/catalog";
+import { featuredCards } from "../data/catalogue";
 import { routes } from "../data/routes";
 import { dictionaries } from "../i18n";
 import type { Locale, SyllabusEntryId } from "../types/content";
@@ -17,7 +16,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const text = dictionaries[lang];
-const featured = catalog(lang, versions).filter((card) => card.featured);
+const featured = featuredCards(lang);
 const credentials: readonly [SyllabusEntryId, IconName][] = [
   ["masters", "graduation"],
   ["iso27001", "shield"],

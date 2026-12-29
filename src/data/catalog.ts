@@ -2,9 +2,8 @@ import { dictionaries } from "../i18n";
 import type { Card, CardLink, Entry } from "../types/card";
 import type { BundleId, Locale, Project, ProjectId, Skill, SkillId } from "../types/content";
 import { projectLinks, skillLinks } from "./links";
-import { packagePath, packages } from "./packages";
 import { projects } from "./projects";
-import { routes } from "./routes";
+import { packagePath, routes } from "./routes";
 import { skills } from "./skills";
 
 /** The cards of the project grid, those with a drawing first. */
@@ -15,8 +14,8 @@ export function catalog(lang: Locale, versions: Readonly<Record<string, string>>
     if (id === "moodlePlugins") {
       return [{ label, url: `${routes.packages[lang]}#moodle-plugins`, icon: "arrowRight" }];
     }
-    const item = packages.find(({ source }) => Object.values(source)[0] === id);
-    return item ? [{ label, url: packagePath(item.id, lang), icon: "arrowRight" }] : [];
+    const page = [...projects, ...skills].find((entry) => entry.id === id)?.page;
+    return page ? [{ label, url: packagePath(page, lang), icon: "arrowRight" }] : [];
   };
   const meta = (role: string, pkg: string | undefined): string =>
     [role, pkg && `v${versions[pkg]}`].filter(Boolean).join(" · ");
@@ -44,7 +43,7 @@ export function catalog(lang: Locale, versions: Readonly<Record<string, string>>
   const bundles = new Map<BundleId, Entry[]>();
   for (const project of projects) {
     if (project.partOf) continue;
-    const shared = { group: project.group, featured: project.featured ?? false };
+    const shared = { group: project.group };
     if (project.bundle) {
       const short = { ...projectEntry(project), name: project.name.split("/").at(-1)! };
       const parts = bundles.get(project.bundle);
@@ -81,7 +80,6 @@ export function catalog(lang: Locale, versions: Readonly<Record<string, string>>
     cards.push({
       ...skillEntry(skill),
       group: "skills",
-      featured: skill.featured ?? false,
       visual: skill.visual,
       parts: [],
       bundle: false,

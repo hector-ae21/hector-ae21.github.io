@@ -1,0 +1,19 @@
+name:
+  en: Course links
+  es: Enlaces del curso
+kind: moodle-plugin
+topics:
+  - resources
+component: smarturlsource_courseurls
+sentence:
+  en: Creates a Smart URL from a URL activity the course already has.
+  es: Crea una Smart URL desde una actividad de URL que ya tiene el curso.
+version:
+  release: didactika/moodle-smarturlsource_courseurls
+listings:
+  githubReleases: https://github.com/didactika/moodle-smarturlsource_courseurls/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/smarturlsource-courseurls/
+      es: https://docs.didactika.org/es/plugins/smarturlsource-courseurls/

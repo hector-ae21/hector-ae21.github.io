@@ -1,0 +1,19 @@
+name:
+  en: Delegate account
+  es: Cuentas delegadas
+kind: moodle-plugin
+topics:
+  - administration
+component: local_delegateaccount
+sentence:
+  en: Lets chosen people log in as other accounts, only when and for as long as you allow it.
+  es: Deja que las personas que elijas entren como otras cuentas, solo cuando y el tiempo que permitas.
+version:
+  release: didactika/moodle-local_delegateaccount
+listings:
+  githubReleases: https://github.com/didactika/moodle-local_delegateaccount/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/local-delegateaccount/
+      es: https://docs.didactika.org/es/plugins/local-delegateaccount/

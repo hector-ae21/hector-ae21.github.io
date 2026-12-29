@@ -1,0 +1,19 @@
+name:
+  en: Multiple dashboards
+  es: Varios paneles
+kind: moodle-plugin
+topics:
+  - administration
+component: local_multidash
+sentence:
+  en: Several dashboards by role, cohort or name, and a way to change between them.
+  es: Varios paneles según rol, cohorte o nombre, y cómo cambiar entre ellos.
+version:
+  release: didactika/moodle-local_multidash
+listings:
+  githubReleases: https://github.com/didactika/moodle-local_multidash/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/local-multidash/
+      es: https://docs.didactika.org/es/plugins/local-multidash/

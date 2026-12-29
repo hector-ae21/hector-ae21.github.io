@@ -1,0 +1,19 @@
+name:
+  en: Autograder
+  es: Autocalificador
+kind: moodle-plugin
+topics:
+  - assessment
+component: local_autograder
+sentence:
+  en: Grades completed activities that no teacher has graded.
+  es: Califica las actividades completadas que ningún docente ha calificado.
+version:
+  release: didactika/moodle-local_autograder
+listings:
+  githubReleases: https://github.com/didactika/moodle-local_autograder/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/local-autograder/
+      es: https://docs.didactika.org/es/plugins/local-autograder/

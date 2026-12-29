@@ -4,6 +4,7 @@ import { SITE_URL } from "./site";
 export const skills: readonly Skill[] = [
   {
     id: "rupFlow",
+    page: "rup-flow",
     name: "rup-flow",
     published: true,
     get: {
@@ -13,11 +14,11 @@ export const skills: readonly Skill[] = [
     docs: `${SITE_URL}/ai_rup-flow-docs/`,
     code: { url: "https://github.com/hector-ae21/ai_rup-flow", available: true },
     command: "npx skills add hector-ae21/ai_rup-flow",
-    featured: true,
     visual: "model",
   },
   {
     id: "rupFlowPro",
+    page: "rup-flow-pro",
     name: "rup-flow Pro",
     published: true,
     get: {
@@ -28,6 +29,7 @@ export const skills: readonly Skill[] = [
   },
   {
     id: "sharedgraph",
+    page: "sharedgraph",
     name: "sharedgraph",
     published: true,
     npm: "sharedgraph",

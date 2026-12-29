@@ -1,0 +1,19 @@
+name:
+  en: Player for YouTube
+  es: Reproductor para YouTube
+kind: moodle-plugin
+topics:
+  - resources
+component: smarturlplayer_youtube
+sentence:
+  en: Plays YouTube links in Smart URL with the privacy-enhanced player.
+  es: Reproduce enlaces de YouTube en Smart URL con el reproductor de privacidad mejorada.
+version:
+  release: didactika/moodle-smarturlplayer_youtube
+listings:
+  githubReleases: https://github.com/didactika/moodle-smarturlplayer_youtube/releases
+docs:
+  - label: overview
+    url:
+      en: https://docs.didactika.org/en/plugins/smarturlplayer-youtube/
+      es: https://docs.didactika.org/es/plugins/smarturlplayer-youtube/
