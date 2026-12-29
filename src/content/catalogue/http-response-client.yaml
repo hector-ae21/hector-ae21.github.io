@@ -14,29 +14,29 @@ install:
       - npm install http-response-client
 code: https://github.com/hector-ae21/http-response-client
 site:
-  en: https://hector-ae21.github.io/http-response-client-docs/
-  es: https://hector-ae21.github.io/http-response-client-docs/latest/es/
+  en: https://docs.harrechea.dev/http-response-client/
+  es: https://docs.harrechea.dev/es/http-response-client/
 docs:
   - label: getStarted
     url:
-      en: https://hector-ae21.github.io/http-response-client-docs/latest/getting-started/
-      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/getting-started/
+      en: https://docs.harrechea.dev/http-response-client/getting-started/
+      es: https://docs.harrechea.dev/es/http-response-client/getting-started/
   - label: guides
     url:
-      en: https://hector-ae21.github.io/http-response-client-docs/latest/guides/
-      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/guides/
+      en: https://docs.harrechea.dev/http-response-client/guides/
+      es: https://docs.harrechea.dev/es/http-response-client/guides/
   - label: frameworks
     url:
-      en: https://hector-ae21.github.io/http-response-client-docs/latest/frameworks/
-      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/frameworks/
+      en: https://docs.harrechea.dev/http-response-client/frameworks/
+      es: https://docs.harrechea.dev/es/http-response-client/frameworks/
   - label: reference
     url:
-      en: https://hector-ae21.github.io/http-response-client-docs/latest/reference/
-      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/reference/
+      en: https://docs.harrechea.dev/http-response-client/reference/
+      es: https://docs.harrechea.dev/es/http-response-client/reference/
   - label: architecture
     url:
-      en: https://hector-ae21.github.io/http-response-client-docs/latest/architecture/
-      es: https://hector-ae21.github.io/http-response-client-docs/latest/es/architecture/
+      en: https://docs.harrechea.dev/http-response-client/architecture/
+      es: https://docs.harrechea.dev/es/http-response-client/architecture/
   - label: changelog
     url: https://github.com/hector-ae21/http-response-client/blob/HEAD/CHANGELOG.md
 related:

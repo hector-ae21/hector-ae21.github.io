@@ -28,7 +28,7 @@ for (const page of pages) {
   for (const [, value] of html.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)) {
     for (const candidate of value.split(",")) {
       const url = new URL(candidate.trim().split(/\s+/)[0], base);
-      const own = url.origin === SITE && !/^\/[\w.-]+-docs\//.test(url.pathname);
+      const own = url.origin === SITE;
 
       if (!own) {
         if (url.protocol !== "https:") broken.push(`${page}: ${url.href} is not https`);

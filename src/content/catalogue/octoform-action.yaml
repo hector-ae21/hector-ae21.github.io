@@ -24,8 +24,8 @@ docs:
     url: https://github.com/hector-ae21/octoform-action/blob/HEAD/README.md
   - label: guides
     url:
-      en: https://hector-ae21.github.io/octoform-docs/latest/automation/octoform-action/
-      es: https://hector-ae21.github.io/octoform-docs/latest/es/automation/octoform-action/
+      en: https://docs.harrechea.dev/octoform/automation/octoform-action/
+      es: https://docs.harrechea.dev/es/octoform/automation/octoform-action/
   - label: changelog
     url: https://github.com/hector-ae21/octoform-action/blob/HEAD/CHANGELOG.md
 related:

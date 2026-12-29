@@ -23,32 +23,32 @@ listings:
   claudePlugin: https://github.com/hector-ae21/ai_sharedgraph
 code: https://github.com/hector-ae21/ai_sharedgraph
 site:
-  en: https://hector-ae21.github.io/ai_sharedgraph-docs/
-  es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/
+  en: https://docs.harrechea.dev/sharedgraph/
+  es: https://docs.harrechea.dev/es/sharedgraph/
 docs:
   - label: getStarted
     url:
-      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/getting-started/installation/
-      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/getting-started/installation/
+      en: https://docs.harrechea.dev/sharedgraph/getting-started/installation/
+      es: https://docs.harrechea.dev/es/sharedgraph/getting-started/installation/
   - label: firstUse
     url:
-      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/getting-started/quick-start/
-      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/getting-started/quick-start/
+      en: https://docs.harrechea.dev/sharedgraph/getting-started/quick-start/
+      es: https://docs.harrechea.dev/es/sharedgraph/getting-started/quick-start/
   - label: codingAgents
     url:
-      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/guides/coding-agents/
-      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/guides/coding-agents/
+      en: https://docs.harrechea.dev/sharedgraph/guides/coding-agents/
+      es: https://docs.harrechea.dev/es/sharedgraph/guides/coding-agents/
   - label: reference
     url:
-      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/reference/commands/
-      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/reference/commands/
+      en: https://docs.harrechea.dev/sharedgraph/reference/commands/
+      es: https://docs.harrechea.dev/es/sharedgraph/reference/commands/
   - label: architecture
     url:
-      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/architecture/
-      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/architecture/
+      en: https://docs.harrechea.dev/sharedgraph/architecture/
+      es: https://docs.harrechea.dev/es/sharedgraph/architecture/
   - label: changelog
     url:
-      en: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/project/changelog/
-      es: https://hector-ae21.github.io/ai_sharedgraph-docs/latest/es/project/changelog/
+      en: https://docs.harrechea.dev/sharedgraph/project/changelog/
+      es: https://docs.harrechea.dev/es/sharedgraph/project/changelog/
 related:
   - rup-flow

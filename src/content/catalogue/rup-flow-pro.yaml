@@ -33,23 +33,23 @@ listings:
 docs:
   - label: overview
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/
+      en: https://docs.harrechea.dev/rup-flow/pro/
+      es: https://docs.harrechea.dev/es/rup-flow/pro/
   - label: getPro
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/get-pro/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/get-pro/
+      en: https://docs.harrechea.dev/rup-flow/pro/get-pro/
+      es: https://docs.harrechea.dev/es/rup-flow/pro/get-pro/
   - label: compare
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/compare/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/compare/
+      en: https://docs.harrechea.dev/rup-flow/pro/compare/
+      es: https://docs.harrechea.dev/es/rup-flow/pro/compare/
   - label: documentationSet
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/documentation-set/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/documentation-set/
+      en: https://docs.harrechea.dev/rup-flow/pro/documentation-set/
+      es: https://docs.harrechea.dev/es/rup-flow/pro/documentation-set/
   - label: changelog
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/pro/versions/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/pro/versions/
+      en: https://docs.harrechea.dev/rup-flow/pro/versions/
+      es: https://docs.harrechea.dev/es/rup-flow/pro/versions/
 related:
   - rup-flow

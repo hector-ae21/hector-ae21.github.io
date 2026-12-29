@@ -27,29 +27,29 @@ listings:
   agensi: https://www.agensi.io/skills/rup-flow-rup-documentation-from-requirements
 code: https://github.com/hector-ae21/ai_rup-flow
 site:
-  en: https://hector-ae21.github.io/ai_rup-flow-docs/
-  es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/
+  en: https://docs.harrechea.dev/rup-flow/
+  es: https://docs.harrechea.dev/es/rup-flow/
 docs:
   - label: getStarted
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/getting-started/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/getting-started/
+      en: https://docs.harrechea.dev/rup-flow/getting-started/
+      es: https://docs.harrechea.dev/es/rup-flow/getting-started/
   - label: guides
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/guides/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/guides/
+      en: https://docs.harrechea.dev/rup-flow/guides/
+      es: https://docs.harrechea.dev/es/rup-flow/guides/
   - label: reference
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/reference/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/reference/
+      en: https://docs.harrechea.dev/rup-flow/reference/
+      es: https://docs.harrechea.dev/es/rup-flow/reference/
   - label: architecture
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/architecture/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/architecture/
+      en: https://docs.harrechea.dev/rup-flow/architecture/
+      es: https://docs.harrechea.dev/es/rup-flow/architecture/
   - label: changelog
     url:
-      en: https://hector-ae21.github.io/ai_rup-flow-docs/latest/releases/changelog/
-      es: https://hector-ae21.github.io/ai_rup-flow-docs/latest/es/releases/changelog/
+      en: https://docs.harrechea.dev/rup-flow/releases/changelog/
+      es: https://docs.harrechea.dev/es/rup-flow/releases/changelog/
 related:
   - rup-flow-pro
   - sharedgraph

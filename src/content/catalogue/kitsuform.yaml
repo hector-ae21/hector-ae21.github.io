@@ -14,25 +14,25 @@ install:
       - npm install --global @hector21/kitsuform
 code: https://github.com/hector-ae21/kitsuform
 site:
-  en: https://hector-ae21.github.io/kitsuform-docs/
-  es: https://hector-ae21.github.io/kitsuform-docs/latest/es/
+  en: https://docs.harrechea.dev/kitsuform/
+  es: https://docs.harrechea.dev/es/kitsuform/
 docs:
   - label: getStarted
     url:
-      en: https://hector-ae21.github.io/kitsuform-docs/latest/getting-started/
-      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/getting-started/
+      en: https://docs.harrechea.dev/kitsuform/getting-started/
+      es: https://docs.harrechea.dev/es/kitsuform/getting-started/
   - label: guides
     url:
-      en: https://hector-ae21.github.io/kitsuform-docs/latest/guides/
-      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/guides/
+      en: https://docs.harrechea.dev/kitsuform/guides/
+      es: https://docs.harrechea.dev/es/kitsuform/guides/
   - label: reference
     url:
-      en: https://hector-ae21.github.io/kitsuform-docs/latest/reference/
-      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/reference/
+      en: https://docs.harrechea.dev/kitsuform/reference/
+      es: https://docs.harrechea.dev/es/kitsuform/reference/
   - label: architecture
     url:
-      en: https://hector-ae21.github.io/kitsuform-docs/latest/architecture/
-      es: https://hector-ae21.github.io/kitsuform-docs/latest/es/architecture/
+      en: https://docs.harrechea.dev/kitsuform/architecture/
+      es: https://docs.harrechea.dev/es/kitsuform/architecture/
   - label: changelog
     url: https://github.com/hector-ae21/kitsuform/blob/HEAD/CHANGELOG.md
 related:
