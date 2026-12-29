@@ -289,7 +289,7 @@ test("a project card leads to the page of its package", async ({ page }) => {
   await expect(page).toHaveURL(/\/packages\/kitsuform\/$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kitsuform");
   await expect(
-    page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Packages" }),
+    page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Catalogue" }),
   ).toHaveAttribute("aria-current", "true");
 });
 

@@ -11,5 +11,8 @@ export const glyphs = {
   linkedin: glyph(
     '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
   ),
+  orcid: glyph(
+    '<circle cx="12" cy="12" r="10"/><path d="M8.5 10.5v6M8.5 7.5v.01M12 8h1.5a4.25 4.25 0 0 1 0 8.5H12z"/>',
+  ),
   npm: glyph('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 17V8h8v9M12 8v9"/>'),
 };

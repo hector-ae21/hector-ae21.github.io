@@ -26,7 +26,8 @@ export interface Dictionary {
   header: {
     skipToContent: string;
     navigation: string;
-    language: string;
+    /** Name of this language, in this language. */
+    languageName: string;
     darkTheme: string;
     menu: string;
   };
@@ -168,6 +169,11 @@ export interface Dictionary {
     research: string;
     studies: string;
     organizations: string;
+    /** Detail of a publication: `{journal}` and `{year}`. */
+    publication: string;
+    article: string;
+    /** Details written by hand, by DOI, which win over the generated one. */
+    publications: Readonly<Record<string, string>>;
   };
   entries: Record<SyllabusEntryId, { title: string; detail: string }>;
   organizations: Record<OrganizationId, string>;

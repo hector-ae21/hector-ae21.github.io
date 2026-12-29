@@ -1,6 +1,6 @@
 ---
 import { assertPublishable } from "../build/publication";
-import { contacts } from "../data/contacts";
+import { contacts } from "../data/profile";
 import { findItem, itemCard, itemImage, nameOf } from "../data/catalogue";
 import { locales, ogImage } from "../data/routes";
 import { kinds, topics } from "../data/vocabulary";
@@ -121,7 +121,7 @@ const person = {
     <meta property="og:image:alt" content={text.meta.ogImageAlt} />
     {card && <meta name="card-image" content={card} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person).replaceAll("<", "\\u003c")} />
   </Fragment>
 
   <a class="skip" href="#main">{text.header.skipToContent}</a>

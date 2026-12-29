@@ -8,18 +8,10 @@ sentence:
 role: author
 version:
   npm: "@resilientmq/mongoose-connector"
-license: MIT
-requires:
-  - Node.js >=20.19
-  - "@resilientmq/core ^3.0.0"
-  - mongoose >=8 <10
 install:
   - via: npm
     commands:
       - npm install @resilientmq/core@^3 mongoose @resilientmq/mongoose-connector@^3
-listings:
-  npm: https://www.npmjs.com/package/@resilientmq/mongoose-connector
-  githubReleases: https://github.com/resilientmq/mongoose-connector/releases
 code: https://github.com/resilientmq/mongoose-connector
 docs:
   - label: getStarted

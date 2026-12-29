@@ -3,8 +3,11 @@ import { Image } from "astro:assets";
 import didactika from "../assets/logos/didactika.png";
 import resilientmq from "../assets/logos/resilientmq.png";
 import { organizations } from "../data/organizations";
+import { publications } from "../data/publications";
 import { syllabus } from "../data/syllabus";
 import { dictionaries } from "../i18n";
+import { fill } from "../catalogue/render";
+import type { Publication } from "../types/remote";
 import type { Locale, OrganizationId, SyllabusEntryId } from "../types/content";
 
 interface Props {
@@ -16,17 +19,25 @@ const text = dictionaries[lang];
 const { background, entries } = text;
 const logos: Record<OrganizationId, ImageMetadata> = { didactika, resilientmq };
 const groups: readonly [string, readonly SyllabusEntryId[]][] = [
-  [background.research, ["phd", "citican", "article"]],
+  [background.research, ["phd", "citican"]],
   [background.studies, ["masters", "degree"]],
 ];
+
+function detailOf({ doi, journal, year }: Publication): string {
+  const written = doi && background.publications[doi.toLowerCase()];
+  if (written) return written;
+  return journal && year
+    ? fill(background.publication, { journal, year })
+    : [background.article, journal, year].filter(Boolean).join(", ");
+}
 ---
 
-<section class="wrap section" id="background" aria-labelledby="background-title">
+<section class="wrap section tinted" id="background" aria-labelledby="background-title">
   <div class="section-head">
     <h2 id="background-title">{background.title}</h2>
   </div>
   {
-    groups.map(([title, ids]) => (
+    groups.map(([title, ids], group) => (
       <div class="row" data-reveal>
         <h3 class="mono muted">{title}</h3>
         <ol>
@@ -34,9 +45,7 @@ const groups: readonly [string, readonly SyllabusEntryId[]][] = [
             const links = syllabus.find((entry) => entry.id === id)!.links;
             return (
               <li>
-                <h4 lang={id === "article" && lang === "es" ? "en" : undefined}>
-                  {entries[id].title}
-                </h4>
+                <h4>{entries[id].title}</h4>
                 <p class="small muted">{entries[id].detail}</p>
                 {links?.map((link) => (
                   <a class="text-link mono" href={link.url}>
@@ -46,6 +55,18 @@ const groups: readonly [string, readonly SyllabusEntryId[]][] = [
               </li>
             );
           })}
+          {group === 0 &&
+            publications.map((work) => (
+              <li>
+                <h4 lang={lang === "es" ? "en" : undefined}>{work.title}</h4>
+                <p class="small muted">{detailOf(work)}</p>
+                {work.url && (
+                  <a class="text-link mono" href={work.url}>
+                    {work.url.replace(/^https:\/\/(www\.)?/, "")}
+                  </a>
+                )}
+              </li>
+            ))}
         </ol>
       </div>
     ))
@@ -119,7 +140,7 @@ const groups: readonly [string, readonly SyllabusEntryId[]][] = [
   .organizations :global(img) {
     flex: none;
     border-radius: 8px;
-    background: #fff;
+    background: #f7f3f1;
   }
 
   .organizations a::before {

@@ -8,17 +8,10 @@ sentence:
 role: contributor
 version:
   npm: "@didactika/prisma-entity"
-license: MIT
-requires:
-  - Node.js >=18.18
-  - "@prisma/client >=6.0.0 <7.0.0"
 install:
   - via: npm
     commands:
       - npm install @didactika/prisma-entity @prisma/client@6
-listings:
-  npm: https://www.npmjs.com/package/@didactika/prisma-entity
-  githubReleases: https://github.com/didactika/prisma-entity/releases
 code: https://github.com/didactika/prisma-entity
 docs:
   - label: getStarted

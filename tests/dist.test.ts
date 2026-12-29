@@ -128,7 +128,9 @@ describe("the catalogue", () => {
     const rows = JSON.parse(readFileSync(join(dist, `catalogue.${lang}.json`), "utf8")) as IndexRow[];
     const entries = rows.map(decodeEntry);
 
-    expect(entries).toHaveLength(slugs.length);
+    /** Packages published on npm that have no file yet come on top of the files. */
+    expect(entries.length).toBeGreaterThanOrEqual(slugs.length);
+    expect(new Set(entries.map(({ name }) => name)).size).toBe(entries.length);
     for (const entry of entries) {
       expect(entry.sentence, entry.name).toBeTruthy();
       expect(entry.platforms.length, entry.name).toBeGreaterThan(0);

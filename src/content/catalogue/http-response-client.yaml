@@ -8,16 +8,10 @@ sentence:
 role: author
 version:
   npm: http-response-client
-license: MIT
-requires:
-  - Node.js >=20
 install:
   - via: npm
     commands:
       - npm install http-response-client
-listings:
-  npm: https://www.npmjs.com/package/http-response-client
-  githubReleases: https://github.com/hector-ae21/http-response-client/releases
 code: https://github.com/hector-ae21/http-response-client
 site:
   en: https://hector-ae21.github.io/http-response-client-docs/

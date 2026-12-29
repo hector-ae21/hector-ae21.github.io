@@ -8,7 +8,6 @@ sentence:
 role: author
 version:
   npm: "@resilientmq/prisma-connector"
-license: MIT
 requires:
   - Node.js >=20.19
   - "@resilientmq/core ^3.0.0"
@@ -19,9 +18,6 @@ install:
       - npm install @resilientmq/core @resilientmq/prisma-connector @prisma/client@7
       - npm install -D prisma@7
       - node node_modules/@resilientmq/prisma-connector/dist/cli.js init
-listings:
-  npm: https://www.npmjs.com/package/@resilientmq/prisma-connector
-  githubReleases: https://github.com/resilientmq/prisma-connector/releases
 code: https://github.com/resilientmq/prisma-connector
 docs:
   - label: getStarted

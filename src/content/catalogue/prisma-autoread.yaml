@@ -8,19 +8,12 @@ sentence:
 role: leadContributor
 version:
   npm: "@didactika/prisma-autoread"
-license: MIT
-requires:
-  - Node.js >=20
-  - "@prisma/client >=5.0.0"
 install:
   - via: npm
     commands:
       - npm install @didactika/prisma-autoread @prisma/client
       - npm install express
       - npx prisma generate
-listings:
-  npm: https://www.npmjs.com/package/@didactika/prisma-autoread
-  githubReleases: https://github.com/didactika/prisma-autoread/releases
 code: https://github.com/didactika/prisma-autoread
 docs:
   - label: getStarted

@@ -1,3 +1,5 @@
+import type { IconName } from "./icons";
+
 /** Languages the site is published in. */
 export type Locale = "en" | "es";
 
@@ -82,7 +84,6 @@ export type SyllabusEntryId =
   | "masters"
   | "iso27001"
   | "ismsForum"
-  | "article"
   | "phd"
   | "citican"
   | "cyberintelligence";
@@ -96,9 +97,11 @@ export interface SyllabusEntry extends Confirmable {
 export type ContactId = "github" | "linkedin" | "orcid" | "npm" | "kofi";
 
 export interface Contact {
-  id: ContactId;
+  /** A `ContactId`, or the host of a profile the site has no name for. */
+  id: string;
   name: string;
   url: string;
+  icon: IconName;
 }
 
 export type NavId = "projects" | "packages" | "security" | "about" | "contact";

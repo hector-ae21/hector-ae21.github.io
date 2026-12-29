@@ -1,7 +1,11 @@
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import { getCollection } from "astro:content";
+import { resolvePackages } from "../build/packages";
 import { latestReleases, latestVersions } from "../build/registry";
+import { remembered } from "../build/remembered";
+import publicRepositories from "../../tests/public-repositories.json";
+import { discovered, githubRepository, withPublished } from "../catalogue/derive";
 import { platformIds } from "../catalogue/entry";
 import { assertCatalogue } from "../catalogue/schema";
 import { comparator, createSearch } from "../catalogue/search";
@@ -17,16 +21,46 @@ import type {
   Release,
 } from "../types/catalogue";
 import type { FilterId, Locale } from "../types/content";
+import type { NpmPackage } from "../types/remote";
+import packageSnapshot from "./packages.json";
 import { kindIds, topicIds } from "./vocabulary";
 import { locales, ogImage, packagePath } from "./routes";
+
+/** npm account whose packages are listed. */
+const MAINTAINER = "hector21";
 
 /** How many items the home page shows at most. */
 const FEATURED = 3;
 
-const collection: CatalogueItem[] = (await getCollection("catalogue")).map((entry) => ({
+const files: CatalogueItem[] = (await getCollection("catalogue")).map((entry) => ({
   ...entry.data,
   slug: entry.id,
 }));
+const npmName = ({ version }: CatalogueItem): string[] =>
+  version && "npm" in version ? [version.npm] : [];
+
+const known: Record<string, NpmPackage> = packageSnapshot;
+const packages = await remembered(
+  "packages",
+  () => resolvePackages(MAINTAINER, files.flatMap(npmName), known),
+  known,
+);
+
+const codeOf = (item: CatalogueItem): string | undefined => githubRepository(item.code);
+const sources = files.flatMap((item) => (item.version ? [item.version] : []));
+const released = await latestReleases([
+  ...sources.flatMap((from) => ("release" in from ? [from.release] : [])),
+  ...files.flatMap((item) => codeOf(item) ?? []),
+]);
+
+const described = files.map((item) =>
+  withPublished(item, packages[npmName(item)[0] ?? ""], (codeOf(item) ?? "") in released),
+);
+/** A catalogue folder of its own, as tests use, holds everything it is about. */
+const found = process.env["CATALOGUE_DIR"]
+  ? []
+  : discovered(packages, described, new Set(publicRepositories.repositories));
+const collection: CatalogueItem[] = [...described, ...found];
 const bySlug = new Map(collection.map((item) => [item.slug, item]));
 
 assertCatalogue(
@@ -35,11 +69,7 @@ assertCatalogue(
     .map((file) => ({ file, data: bySlug.get(file.replace(/\.\w+$/, "")) ?? {} })),
 );
 
-const sources = collection.flatMap((item) => (item.version ? [item.version] : []));
-const published = await latestVersions(sources.flatMap((from) => ("npm" in from ? [from.npm] : [])));
-const released = await latestReleases(
-  sources.flatMap((from) => ("release" in from ? [from.release] : [])),
-);
+const published = await latestVersions(collection.flatMap(npmName));
 
 export function findItem(slug: string): CatalogueItem {
   return bySlug.get(slug)!;

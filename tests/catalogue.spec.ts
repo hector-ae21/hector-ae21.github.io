@@ -9,7 +9,7 @@ const violations = async (page: Page) =>
   ).violations;
 
 const names = (page: Page) => page.locator(".item-name");
-const search = (page: Page) => page.getByRole("searchbox", { name: "Search packages" });
+const search = (page: Page) => page.getByRole("searchbox", { name: "Search the catalogue" });
 const option = (page: Page, filter: string, value: string) =>
   page.locator(`.facet [data-facet="${filter}"][data-value="${value}"]`);
 

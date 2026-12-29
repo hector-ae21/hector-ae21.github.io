@@ -8,16 +8,10 @@ sentence:
 role: author
 version:
   npm: "@hector21/kitsuform"
-license: MIT
-requires:
-  - Node.js >=24
 install:
   - via: npm
     commands:
       - npm install --global @hector21/kitsuform
-listings:
-  npm: https://www.npmjs.com/package/@hector21/kitsuform
-  githubReleases: https://github.com/hector-ae21/kitsuform/releases
 code: https://github.com/hector-ae21/kitsuform
 site:
   en: https://hector-ae21.github.io/kitsuform-docs/

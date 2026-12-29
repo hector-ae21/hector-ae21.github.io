@@ -30,6 +30,14 @@ describe.each(["light", "dark"] as const)("%s palette", (theme) => {
     expect(failing).toEqual([]);
   });
 
+  it("stays soft: no near black or near white, and no harsh body text", () => {
+    const { page, text } = palette[theme];
+
+    expect(contrast(text, page)).toBeLessThanOrEqual(14);
+    expect(luminance(page)).toBeGreaterThanOrEqual(luminance("#161314"));
+    expect(luminance(page)).toBeLessThanOrEqual(luminance("#f2eeec"));
+  });
+
   it("keeps white text readable on the action color", () => {
     expect(contrast("#ffffff", palette[theme].action)).toBeGreaterThanOrEqual(4.5);
   });

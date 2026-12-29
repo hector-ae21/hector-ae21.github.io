@@ -88,7 +88,7 @@ export const catalogueSchema = z
       .optional(),
     /** Command of the home page card, when the first install command is not the one. */
     command: text.optional(),
-    listings: z.partialRecord(oneOf("platform", platformIds), address),
+    listings: z.partialRecord(oneOf("platform", platformIds), address).default({}),
     code: address.optional(),
     /** Root of the documentation site, one per language. */
     site: z.strictObject({ en: address, es: address }).optional(),
@@ -98,14 +98,19 @@ export const catalogueSchema = z
   .superRefine((data, context) => {
     const missing = (field: string, why: string): void =>
       context.addIssue({ code: "custom", path: [field], message: why });
-    if (Object.keys(data.listings).length === 0) missing("listings", "needs at least one platform");
+    /** A package on npm has its listing, license and requirements there. */
+    const published = data.version !== undefined && "npm" in data.version;
+    if (!published && Object.keys(data.listings).length === 0) {
+      missing("listings", "needs at least one platform");
+    }
     if (data.kind === "moodle-plugin") {
       if (!data.component) missing("component", "a Moodle plugin needs its component name");
     } else {
-      for (const field of ["version", "role", "requires", "install"] as const) {
+      const derived = published ? [] : (["requires"] as const);
+      for (const field of ["version", "role", ...derived, "install"] as const) {
         if (data[field] === undefined) missing(field, `a ${data.kind} needs ${field}`);
       }
-      if (data.license === undefined) {
+      if (!published && data.license === undefined) {
         missing("license", `a ${data.kind} needs a license, or null if it is proprietary`);
       }
     }

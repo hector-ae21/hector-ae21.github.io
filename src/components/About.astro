@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
+import { aboutPoints } from "../data/profile";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
 
@@ -10,6 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const { about } = dictionaries[lang];
+const paragraphs = aboutPoints?.[lang] ?? about.paragraphs;
 ---
 
 <section class="wrap section" id="about" aria-label={about.title}>
@@ -18,7 +20,7 @@ const { about } = dictionaries[lang];
       <Image src={portrait} alt={about.portraitAlt} width={200} height={200} densities={[1, 2]} />
     </div>
     <div class="text">
-      {about.paragraphs.map((paragraph) => <p class="muted">{paragraph}</p>)}
+      {paragraphs.map((paragraph) => <p class="muted">{paragraph}</p>)}
     </div>
   </div>
 </section>
