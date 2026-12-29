@@ -16,29 +16,29 @@ install:
       - npm install --global @hector21/octoform
 code: https://github.com/hector-ae21/octoform
 site:
-  en: https://hector-ae21.github.io/octoform-docs/
-  es: https://hector-ae21.github.io/octoform-docs/latest/es/
+  en: https://docs.harrechea.dev/octoform/
+  es: https://docs.harrechea.dev/es/octoform/
 docs:
   - label: getStarted
     url:
-      en: https://hector-ae21.github.io/octoform-docs/latest/getting-started/
-      es: https://hector-ae21.github.io/octoform-docs/latest/es/getting-started/
+      en: https://docs.harrechea.dev/octoform/getting-started/
+      es: https://docs.harrechea.dev/es/octoform/getting-started/
   - label: guides
     url:
-      en: https://hector-ae21.github.io/octoform-docs/latest/guides/
-      es: https://hector-ae21.github.io/octoform-docs/latest/es/guides/
+      en: https://docs.harrechea.dev/octoform/guides/
+      es: https://docs.harrechea.dev/es/octoform/guides/
   - label: reference
     url:
-      en: https://hector-ae21.github.io/octoform-docs/latest/reference/
-      es: https://hector-ae21.github.io/octoform-docs/latest/es/reference/
+      en: https://docs.harrechea.dev/octoform/reference/
+      es: https://docs.harrechea.dev/es/octoform/reference/
   - label: architecture
     url:
-      en: https://hector-ae21.github.io/octoform-docs/latest/architecture/
-      es: https://hector-ae21.github.io/octoform-docs/latest/es/architecture/
+      en: https://docs.harrechea.dev/octoform/architecture/
+      es: https://docs.harrechea.dev/es/octoform/architecture/
   - label: changelog
     url:
-      en: https://hector-ae21.github.io/octoform-docs/latest/releases/changelog/
-      es: https://hector-ae21.github.io/octoform-docs/latest/es/releases/changelog/
+      en: https://docs.harrechea.dev/octoform/releases/changelog/
+      es: https://docs.harrechea.dev/es/octoform/releases/changelog/
 related:
   - octoform-action
   - kitsuform
