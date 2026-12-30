@@ -28,6 +28,8 @@ export interface Dictionary {
     navigation: string;
     /** Name of this language, in this language. */
     languageName: string;
+    /** Title of the language menu. */
+    language: string;
     darkTheme: string;
     menu: string;
   };
@@ -189,9 +191,7 @@ export interface Dictionary {
   };
   footer: {
     line: string;
-    projects: string;
     documentation: string;
-    elsewhere: string;
     source: string;
     support: string;
   };

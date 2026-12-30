@@ -11,7 +11,7 @@ import { platforms } from "../data/platforms";
 import { routes } from "../data/routes";
 import { kindIds, kinds, topicIds, topics } from "../data/vocabulary";
 import { dictionaries } from "../i18n";
-import type { CatalogueStrings, Facet, Listing, RenderContext } from "../types/catalogue";
+import type { CatalogueStrings, Facet, Listing, RenderContext, Sort } from "../types/catalogue";
 import type { Locale } from "../types/content";
 import "../styles/catalogue.css";
 import book from "lucide-static/icons/book-open.svg?raw";
@@ -98,6 +98,7 @@ const pager = renderPager(page, pages, (number) => listingPath(lang, { ...listin
 const chips = renderChips(state, context, () => base, base);
 const sites = documentationSites(lang);
 const SITES = 6;
+const sorts: readonly Sort[] = ["relevance", "updated", "name"];
 const portal = projects.find((project) => project.id === "moodlePlugins")!;
 ---
 
@@ -194,15 +195,34 @@ const portal = projects.find((project) => project.id === "moodlePlugins")!;
           <p class="mono muted" data-range>{range}</p>
         </div>
         <div class="controls">
-          <label class="sort">
-            <span class="visually-hidden">{copy.sort}</span>
-            <select data-sort>
-              <option value="relevance" hidden disabled>{copy.sorts.relevance}</option>
-              <option value="updated" selected>{copy.sorts.updated}</option>
-              <option value="name">{copy.sorts.name}</option>
-            </select>
-            <Icon name="chevron" size={14} />
-          </label>
+          <details class="sort" data-dropdown data-sort>
+            <summary>
+              <span class="visually-hidden">{`${copy.sort}: `}</span>
+              <span class="sort-current">
+                {sorts.map((sort) => (
+                  <span data-shown={sort} class:list={{ chosen: sort === "updated" }}>
+                    {copy.sorts[sort]}
+                  </span>
+                ))}
+              </span>
+              <Icon name="chevron" size={14} />
+            </summary>
+            <ul>
+              {sorts.map((sort) => (
+                <li>
+                  <button
+                    type="button"
+                    data-order={sort}
+                    aria-current={sort === "updated" ? "true" : undefined}
+                    hidden={sort === "relevance"}
+                  >
+                    <span>{copy.sorts[sort]}</span>
+                    <Icon name="check" size={14} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
           <div class="views" role="group" aria-label={copy.view}>
             <button type="button" data-view-choice="cards" aria-pressed="true" aria-label={copy.views.cards}>
               <Icon name="grid" />

@@ -6,6 +6,12 @@ const paths = builtAddresses().flatMap((address) => Object.values(address));
 const themes = ["light", "dark"] as const;
 const widths = [320, 360, 390, 768, 1024, 1280, 1440, 1920];
 
+/** Picks a language in the menu of the header. */
+async function switchTo(page: Page, language: "en" | "es") {
+  await page.locator("header [data-dropdown] summary").first().click();
+  await page.locator(`header [data-language='${language}']`).first().click();
+}
+
 async function violations(page: Page) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
@@ -100,10 +106,63 @@ test("the navigation marks the current page", async ({ page }) => {
 test("the language switch stays on the same page and keeps the anchor", async ({ page }) => {
   await page.goto("/projects/#moodle");
 
-  await page.locator("header [data-language='es']").first().click();
+  await switchTo(page, "es");
 
   await expect(page).toHaveURL(/\/es\/proyectos\/#moodle$/);
   expect(await page.evaluate(() => localStorage.getItem("site-lang"))).toBe("es");
+});
+
+test("the language menu lists every language and closes on Escape and outside", async ({ page }) => {
+  await page.goto("/about/");
+  const menu = page.locator("header [data-dropdown]").first();
+  const toggle = menu.locator("summary");
+
+  await toggle.press("Enter");
+  await expect(menu.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "true");
+  await expect(menu.getByRole("link", { name: "Español" })).toHaveAttribute(
+    "href",
+    "/es/sobre-mi/",
+  );
+  expect(await violations(page)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open");
+  await expect(toggle).toBeFocused();
+
+  await toggle.click();
+  await page.locator("h1").click();
+  await expect(menu).not.toHaveAttribute("open");
+});
+
+test("the language menu fits a phone and Escape leaves the page menu open", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const pageMenu = page.locator("[data-menu]");
+  const menu = pageMenu.locator("[data-dropdown]");
+
+  await pageMenu.locator("> summary").click();
+  await menu.locator("summary").click();
+  const box = (await menu.locator(".popover").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(390);
+
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open");
+  await expect(pageMenu).toHaveAttribute("open");
+});
+
+test("the footer leads to the documentation and the source in each language", async ({ page }) => {
+  for (const [path, documentation, url] of [
+    ["/", "Documentation", "https://docs.harrechea.dev/"],
+    ["/es/", "Documentación", "https://docs.harrechea.dev/es/"],
+  ] as const) {
+    await page.addInitScript(() => localStorage.clear());
+    await page.goto(path);
+
+    const footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: documentation })).toHaveAttribute("href", url);
+    await expect(footer.locator("[data-language], [data-theme-toggle]")).toHaveCount(0);
+    await expect(footer.getByRole("link", { name: "Ko-fi" })).toHaveCount(0);
+  }
 });
 
 test.describe("with a Spanish browser", () => {
@@ -117,7 +176,7 @@ test.describe("with a Spanish browser", () => {
 
   test("the chosen language wins", async ({ page }) => {
     await page.goto("/es/");
-    await page.locator("header [data-language='en']").first().click();
+    await switchTo(page, "en");
     await expect(page).toHaveURL(/:\d+\/$/);
 
     await page.goto("/security/");
@@ -260,7 +319,7 @@ test("the menu opens on a phone and closes on a link and on Escape", async ({ pa
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const menu = page.locator("[data-menu]");
-  const toggle = menu.locator("summary");
+  const toggle = menu.locator("> summary");
 
   await expect(toggle).toHaveCSS("outline-style", "none");
   await toggle.click();
@@ -323,7 +382,7 @@ test("a project card leads to the page of its package", async ({ page }) => {
 
 test("a package page switches language and follows the browser", async ({ page }) => {
   await page.goto("/packages/octoform/");
-  await page.locator("header [data-language='es']").first().click();
+  await switchTo(page, "es");
   await expect(page).toHaveURL(/\/es\/paquetes\/octoform\/$/);
 
   await page.goto("/packages/sharedgraph/#install-title");
