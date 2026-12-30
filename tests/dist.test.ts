@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { decodeEntry } from "../src/catalogue/entry";
-import { SITE_URL } from "../src/data/site";
+import { CONTACT_EMAIL, SITE_URL } from "../src/data/site";
 import type { IndexRow } from "../src/types/catalogue";
 import allowlist from "./public-repositories.json";
 import { builtAddresses } from "./support/sitemap";
@@ -33,6 +33,16 @@ function notAllowed(targets: string[]): string[] {
   return targets.filter((target) => !allowed.has(target));
 }
 
+/** Every `mailto:` link and email address in `text` other than the published one. */
+function foreignAddresses(text: string): string[] {
+  const links = text.match(/mailto:[^"'\\\s<>)`]*/g) ?? [];
+  const addresses = text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi) ?? [];
+  return [
+    ...links.filter((link) => link !== `mailto:${CONTACT_EMAIL}`),
+    ...addresses.filter((address) => address !== CONTACT_EMAIL),
+  ];
+}
+
 describe("built site", () => {
   it("links only to public GitHub repositories", () => {
     const targets = built().flatMap(githubTargets);
@@ -47,11 +57,20 @@ describe("built site", () => {
     expect(notAllowed(targets)).toEqual(["hector-ae21/ai_rup-flow-pro"]);
   });
 
-  it("does not render email addresses or redirects", () => {
+  it("publishes one email address and no redirects", () => {
     const text = built().join("\n");
 
-    expect(text).not.toContain("mailto:");
+    expect(text).toContain(`mailto:${CONTACT_EMAIL}`);
+    expect(foreignAddresses(text)).toEqual([]);
     expect(text).not.toMatch(/http-equiv=["']?refresh/i);
+  });
+
+  it("would reject any other email address", () => {
+    expect(foreignAddresses('<a href="mailto:you@example.com">x</a>')).toEqual([
+      "mailto:you@example.com",
+      "you@example.com",
+    ]);
+    expect(foreignAddresses("write to someone@harrechea.dev")).toEqual(["someone@harrechea.dev"]);
   });
 
   it("writes the name without an accent", () => {

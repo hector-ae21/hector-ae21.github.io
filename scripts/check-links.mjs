@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE_URL as SITE } from "../src/data/site.ts";
+import { CONTACT_EMAIL, SITE_URL as SITE } from "../src/data/site.ts";
 
 const GONE = new Set([404, 410]);
 
@@ -28,6 +28,7 @@ for (const page of pages) {
   for (const [, value] of html.matchAll(/\s(?:href|src|srcset)="([^"]+)"/g)) {
     for (const candidate of value.split(",")) {
       const url = new URL(candidate.trim().split(/\s+/)[0], base);
+      if (url.href === `mailto:${CONTACT_EMAIL}`) continue;
       const own = url.origin === SITE;
 
       if (!own) {

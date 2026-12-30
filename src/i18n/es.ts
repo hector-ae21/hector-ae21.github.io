@@ -312,8 +312,9 @@ export const es: Dictionary = {
   },
   contact: {
     title: "Contacto",
+    email: "Correo",
     headline: "¿Quieres construir algo conmigo o has encontrado un fallo?",
-    text: "Búscame en LinkedIn o abre una incidencia en el repositorio, en GitHub.",
+    text: "Escríbeme o abre una incidencia en el repositorio, en GitHub.",
   },
   footer: {
     line: "Software y seguridad. Santander, España.",

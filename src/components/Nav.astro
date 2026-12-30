@@ -1,6 +1,7 @@
 ---
 import { contacts } from "../data/profile";
 import { routes } from "../data/routes";
+import { CONTACT_EMAIL } from "../data/site";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
 import type { PageId } from "../types/routes";
@@ -60,7 +61,7 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
       }
       <span class="wide"><LanguageSwitch lang={lang} address={address} /></span>
       <ThemeButton lang={lang} />
-      <a class="contact wide" href="#contact">{text.nav.contact}</a>
+      <a class="contact wide" href={`mailto:${CONTACT_EMAIL}`}>{text.nav.contact}</a>
       <details class="menu" data-menu>
         <summary class="icon-button" aria-label={text.header.menu}>
           <Icon name="menu" size={18} />
@@ -78,7 +79,7 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
                   </li>
                 ))
               }
-              <li><a href="#contact">{text.nav.contact}</a></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>{text.nav.contact}</a></li>
             </ul>
           </nav>
           <div class="panel-foot">
