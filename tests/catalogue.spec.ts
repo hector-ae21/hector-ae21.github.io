@@ -93,6 +93,54 @@ test("the list view is remembered", async ({ page }) => {
   expect(await violations(page)).toEqual([]);
 });
 
+test("the order is chosen in a menu that the keyboard drives", async ({ page }) => {
+  await page.goto("/packages/");
+  const menu = page.locator("[data-sort]");
+  const button = menu.locator("summary");
+  const order = (name: string) => menu.getByRole("button", { name, exact: true });
+  await expect(page.locator("select")).toHaveCount(0);
+  await expect(button).toHaveAccessibleName("Order: Recently updated");
+
+  await button.press("Enter");
+  await expect(order("Recently updated")).toHaveAttribute("aria-current", "true");
+  await expect(order("Most relevant")).toBeHidden();
+  /** Only the menu: a link partly under it is not a target while it is open. */
+  const scan = await new AxeBuilder({ page }).include("[data-sort]").withTags(["wcag2aa", "wcag22aa"]).analyze();
+  expect(scan.violations).toEqual([]);
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  await expect(order("Name")).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  await expect(page).toHaveURL(/\?sort=name$/);
+  await expect(menu).not.toHaveAttribute("open");
+  await expect(button).toBeFocused();
+  await expect(button).toHaveAccessibleName("Order: Name");
+
+  await button.press("Enter");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open");
+  await expect(button).toBeFocused();
+
+  await button.click();
+  await page.locator("h1").click();
+  await expect(menu).not.toHaveAttribute("open");
+
+  await button.click();
+  await page.locator('[data-view-choice="cards"]').focus();
+  await expect(menu).not.toHaveAttribute("open");
+});
+
+test("a search offers the order by relevance", async ({ page }) => {
+  await page.goto("/packages/?q=octoform");
+  const menu = page.locator("[data-sort]");
+
+  await expect(menu.locator("summary")).toHaveAccessibleName("Order: Most relevant");
+  await menu.locator("summary").click();
+  await expect(menu.getByRole("button")).toHaveCount(3);
+});
+
 test("filters open as a panel on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/packages/");

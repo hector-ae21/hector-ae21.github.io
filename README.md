@@ -7,7 +7,7 @@ other origins.
 A short home page, the projects, a searchable catalogue of packages and Moodle plugins, security and about. It is dark unless the visitor
 chooses the light theme, and it can be read, filtered and browsed without JavaScript. An English
 address opens the Spanish page when the browser prefers Spanish, until the visitor picks a
-language with the switch.
+language in the language menu.
 
 ## Run it
 

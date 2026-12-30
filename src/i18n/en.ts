@@ -39,6 +39,7 @@ export const en: Dictionary = {
     skipToContent: "Skip to content",
     navigation: "Sections",
     languageName: "English",
+    language: "Language",
     darkTheme: "Dark theme",
     menu: "Menu",
   },
@@ -315,11 +316,9 @@ export const en: Dictionary = {
   },
   footer: {
     line: "Software and security. Santander, Spain.",
-    projects: "Projects",
     documentation: "Documentation",
-    elsewhere: "Elsewhere",
     source: "Source code",
-    support: "Support me on Ko-fi",
+    support: "Support my work",
   },
   notFound: {
     title: "404: page not found",

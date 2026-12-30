@@ -40,7 +40,7 @@ function start(root: HTMLElement): void {
   const input = find<HTMLInputElement>(".search input")!;
   const clear = find<HTMLButtonElement>("[data-clear-search]")!;
   const heading = find("[data-heading]")!;
-  const select = find<HTMLSelectElement>("[data-sort]")!;
+  const sorting = find<HTMLDetailsElement>("[data-sort]")!;
   const facets = find(".facets");
   const filters = find<HTMLButtonElement>(".filters-toggle");
 
@@ -129,9 +129,7 @@ function start(root: HTMLElement): void {
 
     if (input.value.trim() !== state.q) input.value = state.q;
     clear.hidden = input.value === "";
-    const relevance = select.options[0]!;
-    relevance.hidden = relevance.disabled = state.q === "";
-    select.value = state.sort ?? (state.q ? "relevance" : "updated");
+    showOrder(state.sort ?? (state.q ? "relevance" : "updated"));
     delete root.dataset["pending"];
     for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-language]")) {
       link.href = stateAddress(link.dataset["language"] as Locale, state);
@@ -180,14 +178,11 @@ function start(root: HTMLElement): void {
     input.focus();
     void show({ ...state, q: "", sort: state.sort === "relevance" ? null : state.sort, page: 1 });
   });
-  select.addEventListener("change", () => {
-    void show({ ...state, sort: select.value as Sort, page: 1 });
-  });
 
   document.addEventListener("click", (event) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
     const target = (event.target as Element).closest<HTMLElement>(
-      "[data-facet], [data-page], [data-clear], [data-remove], [data-view-choice], .filters-toggle, .filters-done, .facet-more",
+      "[data-facet], [data-page], [data-clear], [data-remove], [data-view-choice], [data-order], .filters-toggle, .filters-done, .facet-more",
     );
     if (!target) return;
     const data = target.dataset;
@@ -204,6 +199,7 @@ function start(root: HTMLElement): void {
       return trim(target.closest<HTMLElement>(".facet")!);
     }
     if (data["viewChoice"]) return chooseView(data["viewChoice"]);
+    if (data["order"]) return chooseOrder(data["order"] as Sort);
 
     event.preventDefault();
     if (data["facet"]) {
@@ -243,6 +239,26 @@ function start(root: HTMLElement): void {
     event.preventDefault();
     input.focus();
   });
+
+  function chooseOrder(sort: Sort): void {
+    sorting.open = false;
+    sorting.querySelector("summary")!.focus();
+    if (!sorting.querySelector(`[data-order="${sort}"][aria-current]`)) {
+      void show({ ...state, sort, page: 1 });
+    }
+  }
+
+  /** Marks the order in use, in the button and in its menu, and offers relevance while searching. */
+  function showOrder(sort: Sort): void {
+    for (const option of sorting.querySelectorAll<HTMLElement>("[data-order]")) {
+      if (option.dataset["order"] === "relevance") option.hidden = state.q === "";
+      if (option.dataset["order"] === sort) option.setAttribute("aria-current", "true");
+      else option.removeAttribute("aria-current");
+    }
+    for (const label of sorting.querySelectorAll<HTMLElement>("[data-shown]")) {
+      label.classList.toggle("chosen", label.dataset["shown"] === sort);
+    }
+  }
 
   function chooseView(view: string): void {
     root.dataset["view"] = view;

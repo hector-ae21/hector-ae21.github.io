@@ -293,8 +293,9 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
     min-height: 1.75rem;
   }
 
-  .panel-foot > :global(.language) {
-    margin-left: -0.625rem;
+  .panel-foot :global(.language .popover) {
+    right: auto;
+    left: 0;
   }
 
   /** Too narrow for two equal sides: the sections take what the ends leave. */
@@ -309,13 +310,8 @@ const items = (["projects", "packages", "security", "about"] as const).map((id) 
   }
 
   @media (min-width: 51.25rem) and (max-width: 75rem) {
-    .end :global(.language-name) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
+    .end :global(.language .icon-chevron) {
+      display: none;
     }
 
     nav.wide ul {
