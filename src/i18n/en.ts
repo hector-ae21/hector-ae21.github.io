@@ -311,8 +311,9 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Contact",
+    email: "Email",
     headline: "Want to work on something, or found a bug?",
-    text: "Find me on LinkedIn, or open an issue in the repository on GitHub.",
+    text: "Write to me, or open an issue in the repository on GitHub.",
   },
   footer: {
     line: "Software and security. Santander, Spain.",

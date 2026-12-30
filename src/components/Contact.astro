@@ -1,5 +1,6 @@
 ---
 import { contacts } from "../data/profile";
+import { CONTACT_EMAIL } from "../data/site";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
 import Icon from "./Icon.astro";
@@ -10,7 +11,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const { contact } = dictionaries[lang];
-/** LinkedIn first, as the main way to get in touch. */
+/** LinkedIn first among the profiles. */
 const ordered = [...contacts].sort(
   (a, b) => Number(b.id === "linkedin") - Number(a.id === "linkedin"),
 );
@@ -24,9 +25,13 @@ const ordered = [...contacts].sort(
       <p class="muted">{contact.text}</p>
     </div>
     <div class="actions">
+      <a class="button primary" href={`mailto:${CONTACT_EMAIL}`}>
+        <Icon name="mail" />
+        {CONTACT_EMAIL}
+      </a>
       {
         ordered.map((item) => (
-          <a class:list={["button", { primary: item.id === "linkedin" }]} href={item.url} rel="me">
+          <a class="button" href={item.url} rel="me">
             <Icon name={item.icon} />
             {item.name}
           </a>

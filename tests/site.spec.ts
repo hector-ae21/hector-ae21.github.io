@@ -325,13 +325,29 @@ test("the menu opens on a phone and closes on a link and on Escape", async ({ pa
   await toggle.click();
   await expect(toggle).toHaveCSS("outline-style", "none");
   expect(await violations(page)).toEqual([]);
-  await menu.getByRole("link", { name: "Contact" }).click();
+  const contact = menu.getByRole("link", { name: "Contact" });
+  await expect(contact).toHaveAttribute("href", "mailto:me@harrechea.dev");
+  await contact.click();
   await expect(menu).not.toHaveAttribute("open");
 
   await toggle.click();
   await page.keyboard.press("Escape");
   await expect(menu).not.toHaveAttribute("open");
   await expect(toggle).toBeFocused();
+});
+
+test("contact is an email, in the header, the section and the footer", async ({ page }) => {
+  await page.goto("/");
+  const address = "mailto:me@harrechea.dev";
+
+  for (const link of [
+    page.locator("header").getByRole("link", { name: "Contact" }),
+    page.locator("#contact").getByRole("link", { name: "me@harrechea.dev" }),
+    page.locator("footer").getByRole("link", { name: "Email" }),
+  ]) {
+    await expect(link).toHaveAttribute("href", address);
+    await expect(link).not.toHaveAttribute("rel");
+  }
 });
 
 test("dark is the default and the chosen theme is remembered", async ({ page }) => {

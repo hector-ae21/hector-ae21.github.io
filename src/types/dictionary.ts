@@ -186,6 +186,7 @@ export interface Dictionary {
   };
   contact: {
     title: string;
+    email: string;
     headline: string;
     text: string;
   };

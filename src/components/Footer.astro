@@ -1,7 +1,7 @@
 ---
 import { contacts } from "../data/profile";
 import { routes } from "../data/routes";
-import { DOCS_URL } from "../data/site";
+import { CONTACT_EMAIL, DOCS_URL } from "../data/site";
 import { dictionaries } from "../i18n";
 import type { Locale } from "../types/content";
 import Avatar from "./Avatar.astro";
@@ -30,6 +30,11 @@ const year = new Date().getFullYear();
         </div>
       </div>
       <ul class="profiles">
+        <li>
+          <a class="icon-button" href={`mailto:${CONTACT_EMAIL}`} aria-label={text.contact.email}>
+            <Icon name="mail" size={17} />
+          </a>
+        </li>
         {
           profiles.map((contact) => (
             <li>

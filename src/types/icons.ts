@@ -20,6 +20,7 @@ export type IconName =
   | "link"
   | "orcid"
   | "linkedin"
+  | "mail"
   | "menu"
   | "moon"
   | "npm"
